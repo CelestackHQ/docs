@@ -19,13 +19,20 @@ Lists your projects with their status and address.
 celestack deploy [project]
 ```
 
-Builds the newest commit on the production branch and makes it live, streaming the build log as it runs. Exits with an error if the deployment fails, so you can use it in scripts.
+In a folder you deploy from the CLI, uploads the files and deploys them; the first time, it offers to create a project. See [Deploy from the CLI](/guides/deploy-from-cli/).
+
+For a project imported from GitHub, builds the newest commit on the production branch instead.
+
+It streams the build log, and exits with an error if the deployment fails, so you can use it in scripts.
 
 | Option | |
 | --- | --- |
+| `--new NAME` | Create a project called NAME from this folder and deploy it |
+| `--preview` | Deploy the folder to a preview address instead of production |
+| `--upload` | Deploy the folder's files to a project imported from GitHub |
+| `-m`, `--message` | Describe the deployment (default: the last Git commit) |
+| `--dir PATH` | Deploy another folder |
 | `--no-wait` | Start the deployment and return straight away |
-
-Pushing to GitHub deploys too; this is for redeploys and scripts.
 
 ## deployments
 

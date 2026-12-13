@@ -1,8 +1,9 @@
 ---
-title: Celestack Docs
+title: Home
 description: Deploy websites and server apps straight from GitHub, with live logs, previews for every branch, a CLI and private networking over Tailscale.
 template: splash
 hero:
+  title: Celestack Docs
   tagline: Push to GitHub and your site is live. Every branch gets a preview, every build streams its log, and server apps can reach your own database over Tailscale.
   actions:
     - text: Deploy your first project
@@ -17,8 +18,8 @@ hero:
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <CardGrid stagger>
-	<Card title="Push to deploy" icon="rocket">
-		Your production branch goes live at `your-project.celestack.app`. Every other branch gets its own preview address.
+	<Card title="Push to deploy, or don't" icon="rocket">
+		Connect GitHub and every push deploys, with a preview address for each branch. Or run `celestack deploy` in any folder.
 	</Card>
 	<Card title="Static sites and server apps" icon="puzzle">
 		Next.js, Astro, SvelteKit, Nuxt, Angular, Vite, Express and more, detected for you. Server apps run on Google Cloud Run and scale to zero.

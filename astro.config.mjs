@@ -20,6 +20,7 @@ export default defineConfig({
 					items: [
 						{ label: 'What is Celestack?', slug: 'start/introduction' },
 						{ label: 'Deploy your first project', slug: 'start/first-deploy' },
+						{ label: 'Deploy from the CLI', slug: 'guides/deploy-from-cli' },
 					],
 				},
 				{

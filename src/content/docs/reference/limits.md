@@ -13,6 +13,13 @@ description: Sizes, timeouts and quotas.
 | Node.js | 22 |
 | Build log | 20,000 lines per deployment |
 
+## CLI uploads
+
+| | |
+| --- | --- |
+| Size of an upload | 100 MB compressed |
+| An upload address works for | one deployment, within an hour |
+
 ## Server apps
 
 | | |

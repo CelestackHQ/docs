@@ -3,7 +3,7 @@ title: What is Celestack?
 description: How Celestack builds and hosts your projects.
 ---
 
-Celestack builds your project from its GitHub repository and puts it on the internet. You connect a repo once; after that, every push deploys.
+Celestack builds your project and puts it on the internet. Connect a GitHub repository and every push deploys, or [deploy a folder from the CLI](/guides/deploy-from-cli/) without GitHub.
 
 ## How it works
 
@@ -27,6 +27,7 @@ Celestack builds your project from its GitHub repository and puts it on the inte
 - **The dashboard** at [app.celestack.app](https://app.celestack.app): projects, deployments, logs, environment variables and settings. Press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) to jump anywhere.
 - **The [command line](/cli/install/)**: deploy, follow logs and manage variables from your terminal or CI.
 - **Git**: push to deploy. You rarely need anything else.
+- **No Git at all**: `celestack deploy` uploads a folder. See [Deploy from the CLI](/guides/deploy-from-cli/).
 
 :::note
 Deploying is invite-only for now. Anyone can sign in and import projects, but builds only run for invited accounts.

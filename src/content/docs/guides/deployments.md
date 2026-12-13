@@ -1,0 +1,60 @@
+---
+title: Deployments and previews
+description: How pushes become deployments, where previews live, and what each status means.
+---
+
+A **deployment** is one build of one commit, with its own address. Celestack keeps a list of them on each project's **Deployments** tab and on the **Deployments** page for all your projects.
+
+## Production
+
+Your project's **production branch** is the repository's default branch, usually `main`. Each push to it builds the newest commit and, when the build succeeds, makes it live at `https://<project>.celestack.app`.
+
+If two builds finish out of order, the older one never replaces the newer one: it stays available at its own address instead.
+
+## Previews
+
+A push to **any other branch** builds a preview. Previews get their own address:
+
+```
+https://<project>--<id>.celestack.app
+```
+
+where `<id>` is the deployment's 7-character id, shown in the dashboard. Previews use the variables marked **Preview** (see [Environment variables](/guides/environment-variables/)), so they can point at a test database instead of the real one.
+
+Server apps keep addresses for their 30 most recent deployments; older previews lose theirs.
+
+## Redeploy
+
+Choose **Redeploy** on a project, or run `celestack deploy`, to build the newest commit of the production branch again. You need this after changing environment variables or [Tailscale settings](/guides/tailscale/), which apply from the next deployment.
+
+## On GitHub
+
+Each deployment shows up as a **Celestack** check on its commit, linking back to the build log. A failed build marks the check as failed, so you see it in pull requests.
+
+## Statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Queued** | Waiting for a build machine. At most 3 of your builds wait or run at once. |
+| **Building** | Installing dependencies and running the build. |
+| **Deploying** | Uploading the site, or starting the server app on Cloud Run. |
+| **Ready** | Live at its address. |
+| **Error** | Something failed. The last lines of the build log say what. |
+| **Canceled** | Stopped before it finished. |
+
+## Watching a build
+
+Open a deployment to see its build log as it is written, and its status change as it moves along. From a terminal:
+
+```sh
+celestack deploy            # deploy and stream the build log
+celestack logs --build -f   # follow the newest build of this repo's project
+```
+
+## When a build fails
+
+The build log shows the error. Common causes:
+
+- **A command fails**: run the same install and build commands locally, with the same Node.js version (22).
+- **Wrong output directory** for a static site: check where your build writes its files and set **Output directory** to match.
+- **A server app doesn't start**: it must listen on the port in the `PORT` environment variable (8080) on all interfaces (`0.0.0.0`). See [Frameworks and settings](/guides/frameworks/#server-apps).

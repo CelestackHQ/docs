@@ -1,0 +1,11 @@
+/* Celestack's indigo, matching the dashboard. */
+:root {
+	--sl-color-accent-low: #1d1f4d;
+	--sl-color-accent: #7d84ff;
+	--sl-color-accent-high: #d6d8ff;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #dfe0fb;
+	--sl-color-accent: #4a50d6;
+	--sl-color-accent-high: #23266b;
+}

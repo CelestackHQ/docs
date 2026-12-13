@@ -1,0 +1,98 @@
+---
+title: Commands
+description: Every celestack command and its options.
+---
+
+Every command accepts `-h` for help. Commands that work on a project take its name as an argument or with `-p`, and otherwise use the project of the repository you're in.
+
+## projects
+
+```sh
+celestack projects    # or: celestack ls
+```
+
+Lists your projects with their status and address.
+
+## deploy
+
+```sh
+celestack deploy [project]
+```
+
+Builds the newest commit on the production branch and makes it live, streaming the build log as it runs. Exits with an error if the deployment fails, so you can use it in scripts.
+
+| Option | |
+| --- | --- |
+| `--no-wait` | Start the deployment and return straight away |
+
+Pushing to GitHub deploys too; this is for redeploys and scripts.
+
+## deployments
+
+```sh
+celestack deployments [project]
+celestack deployments -a        # every project
+```
+
+Lists recent deployments with status, branch, commit and age.
+
+## logs
+
+```sh
+celestack logs [project]
+```
+
+Shows a server app's runtime logs: its output and the requests it served. See [Live logs](/guides/logs/).
+
+| Option | |
+| --- | --- |
+| `-f`, `--follow` | Keep printing new lines as they arrive |
+| `--since 6h` | How far back to start, up to `24h` (default `1h`) |
+| `--build` | Show the newest deployment's build log instead |
+| `--deployment <id>` | With `--build`: that deployment's build log |
+
+## open
+
+```sh
+celestack open [project]
+celestack open -d        # the project's dashboard page instead
+```
+
+Opens the live site in your browser.
+
+## env
+
+Changes apply from the next deployment. See [Environment variables](/guides/environment-variables/).
+
+```sh
+celestack env ls [project]              # names; add --reveal to show values
+celestack env add NAME [VALUE]          # add or replace
+celestack env rm NAME                   # delete
+celestack env pull [file]               # write a .env file (default .env.local)
+```
+
+`env add` reads the value from standard input when you don't give one, which keeps secrets out of your shell history:
+
+```sh
+celestack env add DATABASE_URL < secret.txt
+celestack env add SENTRY_DSN --preview=false     # production only
+```
+
+| Option | |
+| --- | --- |
+| `--production=false` / `--preview=false` | (add) Leave the variable out of production or preview deployments |
+| `--reveal` | (ls) Show values |
+| `--preview` | (pull) Pull the preview values instead of production |
+| `--force` | (pull) Overwrite an existing file |
+
+## login, logout, whoami
+
+See [Install and sign in](/cli/install/#sign-in) and [Tokens and CI](/cli/tokens/).
+
+## completion
+
+```sh
+celestack completion bash   # also zsh, fish, powershell
+```
+
+Prints a shell completion script. Follow `celestack completion <shell> -h` to install it.

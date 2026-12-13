@@ -1,0 +1,33 @@
+---
+title: What is Celestack?
+description: How Celestack builds and hosts your projects.
+---
+
+Celestack builds your project from its GitHub repository and puts it on the internet. You connect a repo once; after that, every push deploys.
+
+## How it works
+
+1. **You sign in with GitHub** and install the Celestack GitHub App on the account or organization that owns your code. You choose which repositories it can see.
+2. **You import a repository.** Celestack looks at it and works out the framework, the package manager, and the install and build commands. You can change any of them.
+3. **Each push starts a build** on a fresh, short-lived machine. The build log streams to the dashboard as it runs.
+4. **The result goes live:**
+   - **Static sites** (plain HTML, Vite, Angular, Astro, static SvelteKit…) are served from a global edge network.
+   - **Server apps** (Next.js, Nuxt, SvelteKit, Astro with the Node adapter, Express, Fastify, Hono, Koa, NestJS…) run as containers on Google Cloud Run, which starts them when requests arrive and stops them when they're idle.
+
+## Addresses
+
+| What | Address |
+| --- | --- |
+| Production | `https://<project>.celestack.app` |
+| A preview deployment | `https://<project>--<id>.celestack.app` |
+| The dashboard | `https://app.celestack.app` |
+
+## Ways to work
+
+- **The dashboard** at [app.celestack.app](https://app.celestack.app): projects, deployments, logs, environment variables and settings. Press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) to jump anywhere.
+- **The [command line](/cli/install/)**: deploy, follow logs and manage variables from your terminal or CI.
+- **Git**: push to deploy. You rarely need anything else.
+
+:::note
+Deploying is invite-only for now. Anyone can sign in and import projects, but builds only run for invited accounts.
+:::

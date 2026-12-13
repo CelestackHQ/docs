@@ -1,0 +1,41 @@
+---
+title: Celestack Docs
+description: Deploy websites and server apps straight from GitHub, with live logs, previews for every branch, a CLI and private networking over Tailscale.
+template: splash
+hero:
+  tagline: Push to GitHub and your site is live. Every branch gets a preview, every build streams its log, and server apps can reach your own database over Tailscale.
+  actions:
+    - text: Deploy your first project
+      link: /start/first-deploy/
+      icon: right-arrow
+    - text: Install the CLI
+      link: /cli/install/
+      icon: seti:shell
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+	<Card title="Push to deploy" icon="rocket">
+		Your production branch goes live at `your-project.celestack.app`. Every other branch gets its own preview address.
+	</Card>
+	<Card title="Static sites and server apps" icon="puzzle">
+		Next.js, Astro, SvelteKit, Nuxt, Angular, Vite, Express and more, detected for you. Server apps run on Google Cloud Run and scale to zero.
+	</Card>
+	<Card title="Live logs" icon="list-format">
+		Build logs and your app's output stream to the dashboard and to `celestack logs -f` as they happen.
+	</Card>
+	<Card title="Your private network" icon="seti:lock">
+		Server apps can join your own Tailscale network to reach your database and devices, without exposing them to the internet.
+	</Card>
+</CardGrid>
+
+## Guides
+
+<CardGrid>
+	<LinkCard title="Deployments and previews" href="/guides/deployments/" description="Production, previews, redeploys and GitHub checks." />
+	<LinkCard title="Environment variables" href="/guides/environment-variables/" description="Secrets and settings for builds and the running app." />
+	<LinkCard title="Live logs" href="/guides/logs/" description="Follow builds and runtime output in real time." />
+	<LinkCard title="Connect to Tailscale" href="/guides/tailscale/" description="Reach your database and devices from your app." />
+</CardGrid>

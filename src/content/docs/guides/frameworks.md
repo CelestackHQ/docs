@@ -1,0 +1,50 @@
+---
+title: Frameworks and settings
+description: What Celestack detects, and how static sites and server apps are built and run.
+---
+
+When you import a repository, Celestack reads its `package.json` and lock file to choose sensible settings. You can override every one of them.
+
+## Detection
+
+| Your project uses | Runs as | Output |
+| --- | --- | --- |
+| `next` | Server | `next start` |
+| `nuxt` | Server | `node .output/server/index.mjs` |
+| `@sveltejs/kit` | Server, or static with `@sveltejs/adapter-static` | `node build`, or the `build` folder |
+| `astro` | Static, or server with `@astrojs/node` | the `dist` folder, or `node dist/server/entry.mjs` |
+| `@angular/core` | Static | the `dist` folder |
+| `vite` | Static | the `dist` folder |
+| `express`, `fastify`, `hono`, `koa`, `@nestjs/core`, or a `start` script | Server | `npm run start`, or `node <main>` |
+| No `package.json` | Static | the repository itself (or `public/`) |
+
+If your `package.json` has a `start` script, server apps always start with it.
+
+**Package manager**: taken from the `packageManager` field, or else from the lock file (`pnpm-lock.yaml`, `yarn.lock`, `bun.lock`); npm otherwise. The install command is `<manager> install` and the build command `<manager> run build` when a `build` script exists.
+
+**Node.js**: version 22.
+
+## Monorepos
+
+Set **Root directory** to the folder that holds the project's `package.json`, such as `apps/web`. Commands run there, and the output directory is relative to it.
+
+## Static sites
+
+The output directory is uploaded and served from the edge.
+
+- `/about` serves `about.html`; if `about` is a folder, it redirects to `/about/`, which serves `about/index.html`.
+- A `404.html` at the top of the output is used for pages that don't exist.
+- Single-page apps (Vite, Angular, plain static) without a `404.html` get `index.html` for unknown paths, so client-side routing works. Missing files such as scripts and images still return 404.
+
+## Server apps
+
+Celestack builds your app into a container and runs it on Google Cloud Run.
+
+- **Listen on `PORT`.** Your app gets `PORT=8080` and `HOST=0.0.0.0`. Most frameworks follow these by themselves; plain Node servers should use `process.env.PORT`.
+- **It scales to zero.** When no requests arrive for a while, the app stops; the next request starts it again, which takes a moment (a cold start). Up to 2 copies run at busy times.
+- **Each copy has 1 CPU and 512 MB of memory**, and handles up to 80 requests at once. A request can take up to 5 minutes.
+- **The CPU is only available while handling requests.** Work in the background between requests (timers, queues) is paused until the next request.
+- **The disk is temporary.** Files you write disappear when the copy stops. Keep data in a database.
+- `NODE_ENV` is `production`.
+
+Static sites have no runtime of their own, so they don't get runtime logs or Tailscale.

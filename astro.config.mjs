@@ -29,6 +29,7 @@ export default defineConfig({
 						{ label: 'Deployments and previews', slug: 'guides/deployments' },
 						{ label: 'Frameworks and settings', slug: 'guides/frameworks' },
 						{ label: 'Environment variables', slug: 'guides/environment-variables' },
+						{ label: 'Always on', slug: 'guides/always-on' },
 						{ label: 'Live logs', slug: 'guides/logs' },
 						{ label: 'Connect to Tailscale', slug: 'guides/tailscale' },
 					],

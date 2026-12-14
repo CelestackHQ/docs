@@ -67,6 +67,19 @@ celestack open -d        # the project's dashboard page instead
 
 Opens the live site in your browser.
 
+## pause, resume
+
+For [always-on](/guides/always-on/) apps.
+
+```sh
+celestack pause [project]     # stop it; its machine is deleted if nothing else runs there
+celestack resume [project]    # start the newest version again and wait until it runs
+```
+
+| Flag | |
+| --- | --- |
+| `--no-wait` | With `resume`: return at once |
+
 ## env
 
 Changes apply from the next deployment. See [Environment variables](/guides/environment-variables/).

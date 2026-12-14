@@ -16,6 +16,7 @@ When you import a repository, Celestack reads its `package.json` and lock file t
 | `@angular/core` | Static | the `dist` folder |
 | `vite` | Static | the `dist` folder |
 | `express`, `fastify`, `hono`, `koa`, `@nestjs/core`, or a `start` script | Server | `npm run start`, or `node <main>` |
+| A `Dockerfile` (in the root directory) | Server | whatever the image runs |
 | No `package.json` | Static | the repository itself (or `public/`) |
 
 If your `package.json` has a `start` script, server apps always start with it.
@@ -27,6 +28,27 @@ If your `package.json` has a `start` script, server apps always start with it.
 ## Monorepos
 
 Set **Root directory** to the folder that holds the project's `package.json`, such as `apps/web`. Commands run there, and the output directory is relative to it.
+
+## Dockerfile
+
+Any language works if the root directory has a `Dockerfile`: Rust, Go, Python, Java, anything. A Dockerfile wins over `package.json` detection.
+
+- It is built for `linux/amd64` with BuildKit. Multi-stage builds work, and keep images small.
+- Your environment variables are passed as build arguments, so a `ARG NAME` line makes one available while building. Don't bake secrets into the image this way; read them at runtime instead.
+- The image's own `CMD` or `ENTRYPOINT` starts the app, and it **must listen on `$PORT`** (8080) on `0.0.0.0`.
+- A build can take up to 15 minutes. Cache dependencies in an early layer to make later builds faster.
+
+```dockerfile
+FROM rust:1 AS build
+WORKDIR /src
+COPY . .
+RUN cargo build --release
+
+FROM debian:trixie-slim
+COPY --from=build /src/target/release/my-app /usr/local/bin/my-app
+ENV PORT=8080
+CMD ["my-app"]
+```
 
 ## Static sites
 
@@ -46,5 +68,7 @@ Celestack builds your app into a container and runs it on Google Cloud Run.
 - **The CPU is only available while handling requests.** Work in the background between requests (timers, queues) is paused until the next request.
 - **The disk is temporary.** Files you write disappear when the copy stops. Keep data in a database.
 - `NODE_ENV` is `production`.
+
+Apps that must keep running between requests, such as bots, game servers or apps that hold sessions open, can run [always on](/guides/always-on/) instead.
 
 Static sites have no runtime of their own, so they don't get runtime logs or Tailscale.

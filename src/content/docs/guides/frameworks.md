@@ -36,7 +36,11 @@ Any language works if the root directory has a `Dockerfile`: Rust, Go, Python, J
 - It is built for `linux/amd64` with BuildKit. Multi-stage builds work, and keep images small.
 - Your environment variables are passed as build arguments, so a `ARG NAME` line makes one available while building. Don't bake secrets into the image this way; read them at runtime instead.
 - The image's own `CMD` or `ENTRYPOINT` starts the app, and it **must listen on `$PORT`** (8080) on `0.0.0.0`.
-- A build can take up to 15 minutes. Cache dependencies in an early layer to make later builds faster.
+- The **root directory** is the build context, and the file must be named exactly `Dockerfile`. Add a `.dockerignore` (for `node_modules`, `.git`, `target` and the like) to keep the upload fast.
+- `docker build` can take up to 15 minutes, and the whole deployment 30. Cache dependencies in an early layer, copying only the lock file before `COPY . .`, so later builds are faster.
+- Base images must be public. Private registries and `RUN --mount=type=secret` aren't supported yet.
+- What goes in the Dockerfile is up to you: Celestack builds and runs it as written, with the [limits](/reference/limits/) of a server app.
+- Dockerfile apps run serverless by default, or [always on](/guides/always-on/) if you have access.
 
 ```dockerfile
 FROM rust:1 AS build
@@ -60,7 +64,7 @@ The output directory is uploaded and served from the edge.
 
 ## Server apps
 
-Celestack builds your app into a container and runs it on Google Cloud Run.
+Celestack builds your app into a container. By default it runs **serverless**:
 
 - **Listen on `PORT`.** Your app gets `PORT=8080` and `HOST=0.0.0.0`. Most frameworks follow these by themselves; plain Node servers should use `process.env.PORT`.
 - **It scales to zero.** When no requests arrive for a while, the app stops; the next request starts it again, which takes a moment (a cold start). Up to 2 copies run at busy times.

@@ -12,7 +12,7 @@ Celestack builds your project and puts it on the internet. Connect a GitHub repo
 3. **Each push starts a build** on a fresh, short-lived machine. The build log streams to the dashboard as it runs.
 4. **The result goes live:**
    - **Static sites** (plain HTML, Vite, Angular, Astro, static SvelteKit…) are served from a global edge network.
-   - **Server apps** (Next.js, Nuxt, SvelteKit, Astro with the Node adapter, Express, Fastify, Hono, Koa, NestJS…) run as containers on Google Cloud Run, which starts them when requests arrive and stops them when they're idle.
+   - **Server apps** (Next.js, Nuxt, SvelteKit, Astro with the Node adapter, Express, Fastify, Hono, Koa, NestJS…) run as containers that start when requests arrive and stop when they're idle, or stay [always on](/guides/always-on/). Any language works with a [Dockerfile](/guides/frameworks/#dockerfile).
 
 ## Addresses
 

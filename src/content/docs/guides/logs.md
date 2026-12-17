@@ -30,7 +30,7 @@ Each line is tagged:
 | `out` | Printed by your app to standard output, such as `console.log` |
 | `err` | Printed to standard error, such as `console.error` |
 | `req` | A request: method, path, status and how long it took |
-| `sys` | From Cloud Run itself, such as starting and stopping |
+| `sys` | From Celestack itself, such as starting and stopping |
 
 Lines appear a few seconds after your app writes them. Use the tabs to show **Output**, **Requests** or **Problems** (errors and warnings, 4xx and 5xx responses), search the text, and choose how far back to start, up to 24 hours. **Pause** stops new lines arriving while you read.
 

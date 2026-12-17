@@ -9,7 +9,7 @@ Each project joins only the tailnet of the key you give it, and reaches only wha
 
 ## How your app reaches the tailnet
 
-Cloud Run doesn't let apps create the network device Tailscale normally uses, so Celestack runs a small Tailscale helper beside your app. It gives your app two ways in:
+Serverless apps can't create the network device Tailscale normally uses, so Celestack runs a small Tailscale helper beside your app. It gives your app two ways in:
 
 | | How the app uses it | Use it for |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ You need **one** of these, from your own Tailscale account:
 
 An OAuth client shows a client ID and a secret: Celestack only needs the **secret**. You don't register anything with Celestack, unlike signing in with Google or GitHub.
 
-The key has to be reusable because every running copy of your app joins on its own, including the extra copies Cloud Run starts when traffic grows, and preview deployments.
+The key has to be reusable because every running copy of your app joins on its own, including the extra copies started when traffic grows, and preview deployments.
 
 ## 3. Connect the project
 
@@ -94,6 +94,6 @@ If something is wrong, you'll see why, such as a rejected key or a tag the OAuth
 ## Good to know
 
 - **Ports**: local ports 8080, 1055 and 9901 are taken by your app and the helper; up to 20 forwards.
-- **After idle time** the first request may take about a second longer while the connection wakes up, because Cloud Run pauses the CPU between requests.
-- **Latency**: traffic often goes through Tailscale's relay servers, since Cloud Run blocks direct connections. Expect tens of milliseconds per round trip; keep chatty database work efficient.
+- **After idle time** the first request may take about a second longer while the connection wakes up, because the CPU is paused between requests.
+- **Latency**: traffic often goes through Tailscale's relay servers, since direct connections are blocked. Expect tens of milliseconds per round trip; keep chatty database work efficient.
 - **Disconnect** from the Tailscale section and redeploy to leave the tailnet. You can also revoke the key in Tailscale at any time.

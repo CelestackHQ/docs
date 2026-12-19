@@ -15,7 +15,7 @@ curl -fsSL https://app.celestack.app/cli/install.sh | sh
 
 This downloads the right build for your computer, checks it against its published checksum, and puts it in `~/.local/bin`. Set `CELESTACK_INSTALL_DIR` to install somewhere else. If `~/.local/bin` isn't on your `PATH`, the installer tells you what to add.
 
-**Windows:** download [celestack.exe](https://storage.googleapis.com/celestack-cli-downloads/celestack-windows-amd64.exe) and put it in a folder on your `PATH`.
+**Windows:** download [celestack.exe](https://app.celestack.app/cli/celestack-windows-amd64.exe) and put it in a folder on your `PATH`.
 
 Check it works:
 

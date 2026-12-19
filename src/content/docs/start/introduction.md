@@ -29,6 +29,8 @@ Celestack builds your project and puts it on the internet. Connect a GitHub repo
 - **Git**: push to deploy. You rarely need anything else.
 - **No Git at all**: `celestack deploy` uploads a folder. See [Deploy from the CLI](/guides/deploy-from-cli/).
 
-:::note
-Deploying is invite-only for now. Anyone can sign in and import projects, but builds only run for invited accounts.
-:::
+## What it costs
+
+Static sites and serverless apps are free, within the [limits](/reference/limits/). Always-on servers are [by request](/guides/always-on/) and don't have a price yet. See [Pricing](https://www.celestack.app/pricing).
+
+Analytics, performance monitoring, autoscaling for servers and scheduled jobs aren't available yet. [What's next](https://www.celestack.app/roadmap) shows what we're working on.

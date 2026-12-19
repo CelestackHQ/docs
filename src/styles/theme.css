@@ -1,11 +1,61 @@
-/* Celestack's indigo, matching the dashboard. */
+/* The blue and black of www.celestack.app. */
 :root {
-	--sl-color-accent-low: #1d1f4d;
-	--sl-color-accent: #7d84ff;
-	--sl-color-accent-high: #d6d8ff;
+	--sl-font: 'Geist Variable';
+	--sl-font-mono: 'Geist Mono Variable';
+
+	--sl-color-accent-low: #0a1466;
+	--sl-color-accent: #2340f0;
+	--sl-color-accent-high: #8fbcff;
+
+	--sl-color-gray-1: #eaefff;
+	--sl-color-gray-2: #c5cde3;
+	--sl-color-gray-3: #8f9ab8;
+	--sl-color-gray-4: #4b5678;
+	--sl-color-gray-5: #1f2947;
+	--sl-color-gray-6: #0b1022;
+	--sl-color-black: #000;
+
+	--sl-color-bg-nav: #02040f;
+	--sl-color-bg-sidebar: #02040f;
+	--sl-color-bg-inline-code: #0f1631;
+	--sl-color-hairline-light: #1b2442;
+	--sl-color-hairline: #141b34;
+
+	--sl-text-h2: 1.75rem;
+	--sl-text-h3: 1.3125rem;
+	--sl-text-h4: 1.125rem;
 }
 :root[data-theme='light'] {
-	--sl-color-accent-low: #dfe0fb;
-	--sl-color-accent: #4a50d6;
-	--sl-color-accent-high: #23266b;
+	--sl-color-accent-low: #dbe5ff;
+	--sl-color-accent: #2340f0;
+	--sl-color-accent-high: #0a1466;
+
+	--sl-color-gray-1: #10162e;
+	--sl-color-gray-2: #2c3453;
+	--sl-color-gray-3: #525c7e;
+	--sl-color-gray-4: #7d87a6;
+	--sl-color-gray-5: #bcc5dd;
+	--sl-color-gray-6: #e6ebf8;
+	--sl-color-gray-7: #f5f7fd;
+	--sl-color-black: #fff;
+
+	--sl-color-bg-nav: #fff;
+	--sl-color-bg-sidebar: #f8faff;
+	--sl-color-bg-inline-code: #edf1fd;
+	--sl-color-hairline-light: #dde4f5;
+	--sl-color-hairline: #e6ebf8;
+}
+
+html { overflow-x: clip; }
+h1, h2, h3, h4, .site-title { font-weight: 500 !important; letter-spacing: -0.03em; }
+.site-title { color: var(--sl-color-white); }
+.sl-markdown-content table { font-variant-numeric: tabular-nums; }
+
+/* The page you're on, marked in blue */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+	border-radius: 4px;
+	background: var(--sl-color-accent);
+	color: #fff;
+	font-weight: 500;
 }

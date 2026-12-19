@@ -1,0 +1,16 @@
+---
+// Same as Starlight's, except that the first visit starts dark, like the website. The theme menu
+// still offers Light and Auto, and remembers the choice.
+---
+
+<script is:inline>
+	(() => {
+		let stored = 'dark';
+		try {
+			stored = localStorage.getItem('starlight-theme');
+			if (stored === null) localStorage.setItem('starlight-theme', (stored = 'dark'));
+		} catch {}
+		const theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>

@@ -1,0 +1,36 @@
+---
+import Stack from './Stack.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+const [first, second] = title.split('|');
+---
+
+<div class="hero not-content">
+	<div>
+		<h1 id="_top" data-page-title><span>{first}</span> <span>{second}</span></h1>
+		{tagline && <p>{tagline}</p>}
+		<div class="actions">
+			{actions.map(({ text, link, variant }) => <a href={link} class:list={[variant]}>{text}</a>)}
+		</div>
+	</div>
+	{data.template === 'splash' && Astro.url.pathname === '/' && <Stack />}
+</div>
+
+<style>
+	/* A full-width band of the website's blue and black, in both themes. */
+	.hero { position: relative; display: grid; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 5rem); color: #fff; }
+	.hero::before { content: ''; position: absolute; z-index: -1; inset-block: -3rem 0; left: 50%; width: 100vw; translate: -50%; background: linear-gradient(158deg, #000 38%, #0a1466 64%, #2340f0 88%, #4d86ff 108%); }
+	h1 { margin: 0; font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.125rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; }
+	h1 span { display: block; }
+	h1 span:first-child { color: #a3acc6; }
+	p { max-width: 46ch; margin: 1.5rem 0 0; font-size: 1.1875rem; line-height: 1.6; color: #c9d4f0; }
+	.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 2rem; }
+	a { padding-block: 0.7rem; color: #fff; text-underline-offset: 0.25em; }
+	a.primary { padding-inline: 1.35rem; border-radius: 4px; background: #fff; color: #000; font-weight: 500; text-decoration: none; }
+	a.primary:hover { background: #d5e3ff; }
+	a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+	@media (min-width: 50rem) {
+		.hero { grid-template-columns: 1.15fr 1fr; }
+	}
+</style>

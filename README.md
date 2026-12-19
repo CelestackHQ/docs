@@ -7,7 +7,7 @@ Pages live in `src/content/docs/` as Markdown; the sidebar is in `astro.config.m
 ```sh
 npm install
 npm run dev     # http://localhost:4321
-npm run build   # into dist/
+npm run build   # into dist/ (if code blocks lose their style, delete node_modules/.astro)
 ```
 
 Pushing to `main` deploys. Other branches get a preview address.

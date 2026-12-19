@@ -1,42 +1,43 @@
 ---
-title: Home
-description: Deploy websites and server apps straight from GitHub, with live logs, previews for every branch, a CLI and private networking over Tailscale.
+title: Guides and reference
+description: Guides for Celestack. Deploy websites and server apps from GitHub or the command line, with previews, live logs and private networking.
 template: splash
 hero:
-  title: Celestack Docs
-  tagline: Push to GitHub and your site is live. Every branch gets a preview, every build streams its log, and server apps can reach your own database over Tailscale.
+  title: Celestack docs.|From push to live.
+  tagline: Connect a repository and every push deploys. Start with your first project, or look up the part you need.
   actions:
     - text: Deploy your first project
       link: /start/first-deploy/
-      icon: right-arrow
     - text: Install the CLI
       link: /cli/install/
-      icon: seti:shell
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Guides from '../../components/Guides.astro';
 
-<CardGrid stagger>
-	<Card title="Push to deploy, or don't" icon="rocket">
-		Connect GitHub and every push deploys, with a preview address for each branch. Or run `celestack deploy` in any folder.
-	</Card>
-	<Card title="Static sites and server apps" icon="puzzle">
-		Next.js, Astro, SvelteKit, Nuxt, Angular, Vite, Express and more, detected for you. Server apps scale to zero, or stay always on. Any language works with a Dockerfile.
-	</Card>
-	<Card title="Live logs" icon="list-format">
-		Build logs and your app's output stream to the dashboard and to `celestack logs -f` as they happen.
-	</Card>
-	<Card title="Your private network" icon="seti:lock">
-		Server apps can join your own Tailscale network to reach your database and devices, without exposing them to the internet.
-	</Card>
-</CardGrid>
+## Start here
 
-## Guides
+<Guides items={[
+	{ title: 'What is Celestack?', text: 'How a push becomes a live site, and which apps you can run.', href: '/start/introduction/' },
+	{ title: 'Deploy your first project', text: 'From a GitHub repository to a live address in a few minutes.', href: '/start/first-deploy/' },
+	{ title: 'Deploy from the CLI', text: 'Put a folder online without GitHub.', href: '/guides/deploy-from-cli/' },
+]} />
 
-<CardGrid>
-	<LinkCard title="Deployments and previews" href="/guides/deployments/" description="Production, previews, redeploys and GitHub checks." />
-	<LinkCard title="Environment variables" href="/guides/environment-variables/" description="Secrets and settings for builds and the running app." />
-	<LinkCard title="Live logs" href="/guides/logs/" description="Follow builds and runtime output in real time." />
-	<LinkCard title="Connect to Tailscale" href="/guides/tailscale/" description="Reach your database and devices from your app." />
-</CardGrid>
+## Run your app
+
+<Guides items={[
+	{ title: 'Frameworks and settings', text: 'What we detect, what you can change, and using a Dockerfile.', href: '/guides/frameworks/' },
+	{ title: 'Deployments and previews', text: 'Production, branch previews, redeploys and GitHub checks.', href: '/guides/deployments/' },
+	{ title: 'Environment variables', text: 'Secrets and settings for builds and the running app.', href: '/guides/environment-variables/' },
+	{ title: 'Live logs', text: 'Follow builds and your app’s output as they happen.', href: '/guides/logs/' },
+	{ title: 'Always on', text: 'Keep a bot, queue or WebSocket server running.', href: '/guides/always-on/' },
+	{ title: 'Connect to Tailscale', text: 'Reach your private databases and devices from your app.', href: '/guides/tailscale/' },
+]} />
+
+## Look something up
+
+<Guides items={[
+	{ title: 'Commands', text: 'Every celestack command and its options.', href: '/cli/commands/' },
+	{ title: 'Tokens and CI', text: 'Use the CLI from your own scripts and CI.', href: '/cli/tokens/' },
+	{ title: 'Limits', text: 'Sizes, timeouts and quotas.', href: '/reference/limits/' },
+]} />

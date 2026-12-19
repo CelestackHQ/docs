@@ -8,9 +8,17 @@ export default defineConfig({
 		starlight({
 			title: 'Celestack Docs',
 			description: 'Deploy websites and server apps from GitHub. Guides for Celestack: deployments, environment variables, live logs, the CLI and Tailscale.',
-			logo: { src: './src/assets/logo.svg', replacesTitle: false },
+			logo: { dark: './src/assets/logo-dark.svg', light: './src/assets/logo-light.svg' },
 			favicon: '/favicon.svg',
-			customCss: ['./src/styles/theme.css'],
+			customCss: ['@fontsource-variable/geist/index.css', '@fontsource-variable/geist-mono/index.css', './src/styles/theme.css'],
+			components: { Hero: './src/components/Hero.astro', ThemeProvider: './src/components/ThemeProvider.astro' },
+			expressiveCode: { styleOverrides: { borderRadius: '4px' } },
+			head: [
+				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.celestack.app/og.png' } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'Celestack: push your code, we run the rest' } },
+			],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/CelestackHQ/docs' }],
 			editLink: { baseUrl: 'https://github.com/CelestackHQ/docs/edit/main/' },
 			lastUpdated: true,
@@ -45,6 +53,15 @@ export default defineConfig({
 				{
 					label: 'Reference',
 					items: [{ label: 'Limits', slug: 'reference/limits' }],
+				},
+				{
+					label: 'Celestack',
+					items: [
+						{ label: 'Website', link: 'https://www.celestack.app' },
+						{ label: 'Pricing', link: 'https://www.celestack.app/pricing' },
+						{ label: 'What’s next', link: 'https://www.celestack.app/roadmap' },
+						{ label: 'Dashboard', link: 'https://app.celestack.app' },
+					],
 				},
 			],
 		}),

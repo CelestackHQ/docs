@@ -27,6 +27,16 @@ Server apps keep addresses for their 30 most recent deployments; older previews 
 
 Choose **Redeploy** on a project, or run `celestack deploy`, to build the newest commit of the production branch again. You need this after changing environment variables or [Tailscale settings](/guides/tailscale/), which apply from the next deployment.
 
+## Cancel a build
+
+Open a **Queued** or **Building** deployment and choose **Cancel**. The build machine stops at once and the live version doesn't change. A deployment that is already **Deploying** finishes.
+
+## Roll back
+
+Open an earlier production deployment and choose **Make live**. Production points at it straight away, exactly as it was built, with no rebuild. The deployment that production serves is marked **Live** in the list.
+
+The next push to the production branch goes live as usual. Always on apps can't roll back yet; redeploy the commit instead. Server apps keep addresses for their 30 most recent deployments, so older ones can't go live again.
+
 ## On GitHub
 
 Each deployment shows up as a **Celestack** check on its commit, linking back to the build log. A failed build marks the check as failed, so you see it in pull requests.
@@ -65,4 +75,4 @@ The build log shows the error. Common causes:
 
 - **A command fails**: run the same install and build commands locally, with the same Node.js version (22).
 - **Wrong output directory** for a static site: check where your build writes its files and set **Output directory** to match.
-- **A server app doesn't start**: it must listen on the port in the `PORT` environment variable (8080) on all interfaces (`0.0.0.0`). See [Frameworks and settings](/guides/frameworks/#server-apps).
+- **A server app doesn't start**: the build log shows the last lines the app printed before it stopped, and the error repeats the last one, such as a database it can't reach. It must also listen on the port in the `PORT` environment variable (8080) on all interfaces (`0.0.0.0`). See [Frameworks and settings](/guides/frameworks/#server-apps).

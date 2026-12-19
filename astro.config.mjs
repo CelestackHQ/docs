@@ -39,6 +39,7 @@ export default defineConfig({
 						{ label: 'Environment variables', slug: 'guides/environment-variables' },
 						{ label: 'Always on', slug: 'guides/always-on' },
 						{ label: 'Live logs', slug: 'guides/logs' },
+						{ label: 'Analytics', slug: 'guides/analytics' },
 						{ label: 'Connect to Tailscale', slug: 'guides/tailscale' },
 					],
 				},

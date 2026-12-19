@@ -3,7 +3,7 @@ title: Frameworks and settings
 description: What Celestack detects, and how static sites and server apps are built and run.
 ---
 
-When you import a repository, Celestack reads its `package.json` and lock file to choose sensible settings. You can override every one of them.
+When you import a repository, Celestack reads its `package.json` and lock file to choose sensible settings. You can override every one of them, then or later in the project's **Settings → Build**: the production branch, root directory, and install, build and output settings. Changes apply from the next deployment.
 
 ## Detection
 
@@ -71,6 +71,7 @@ Celestack builds your app into a container. By default it runs **serverless**:
 - **Each copy has 1 CPU and 512 MB of memory**, and handles up to 80 requests at once. A request can take up to 5 minutes.
 - **The CPU is only available while handling requests.** Work in the background between requests (timers, queues) is paused until the next request.
 - **The disk is temporary.** Files you write disappear when the copy stops. Keep data in a database.
+- **Paths ending in `z` are reserved**, such as `/healthz`: they never reach a serverless app. Use `/health` or similar instead. Always on apps don't have this limit.
 - `NODE_ENV` is `production`.
 
 Apps that must keep running between requests, such as bots, game servers or apps that hold sessions open, can run [always on](/guides/always-on/) instead.

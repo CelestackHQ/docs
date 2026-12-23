@@ -11,7 +11,7 @@ export default defineConfig({
 			logo: { dark: './src/assets/logo-dark.svg', light: './src/assets/logo-light.svg' },
 			favicon: '/favicon.svg',
 			customCss: ['@fontsource-variable/geist/index.css', '@fontsource-variable/geist-mono/index.css', './src/styles/theme.css'],
-			components: { Hero: './src/components/Hero.astro', ThemeProvider: './src/components/ThemeProvider.astro' },
+			components: { Hero: './src/components/Hero.astro', ThemeProvider: './src/components/ThemeProvider.astro', ThemeSelect: './src/components/ThemeSelect.astro' },
 			expressiveCode: { styleOverrides: { borderRadius: '4px' } },
 			head: [
 				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.celestack.app/og.png' } },

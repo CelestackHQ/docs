@@ -1,0 +1,136 @@
+---
+// Replaces Starlight's native <select> with three icon buttons. It is still a radio group, so
+// arrow keys and screen readers work, and it keeps Starlight's `starlight-theme` storage key and
+// values ('dark', 'light', or '' for Auto), which ThemeProvider.astro reads.
+import { Icon } from '@astrojs/starlight/components';
+
+// The header and the mobile menu both render this component, so each copy needs its own name.
+const name = `theme-${Math.random().toString(36).slice(2, 8)}`;
+const options = [
+	{ value: 'dark', icon: 'moon', label: Astro.locals.t('themeSelect.dark') },
+	{ value: 'light', icon: 'sun', label: Astro.locals.t('themeSelect.light') },
+	{ value: 'auto', icon: 'laptop', label: Astro.locals.t('themeSelect.auto') },
+] as const;
+---
+
+<celestack-theme-select>
+	<fieldset>
+		<legend class="sr-only">{Astro.locals.t('themeSelect.accessibleLabel')}</legend>
+		{
+			options.map(({ value, icon, label }) => (
+				<label title={label}>
+					<input type="radio" name={name} value={value} checked={value === 'auto'} autocomplete="off" />
+					<Icon name={icon} size="1rem" />
+					<span class="sr-only">{label}</span>
+				</label>
+			))
+		}
+	</fieldset>
+</celestack-theme-select>
+
+{/* Inlined so the right button is marked before the page paints. */}
+<script
+	is:inline
+	set:html={`(() => {
+		let theme = 'auto';
+		try { theme = localStorage.getItem('starlight-theme') || 'auto'; } catch {}
+		document.querySelectorAll('celestack-theme-select input[value="' + theme + '"]').forEach((i) => { i.checked = true; });
+	})();`}
+/>
+
+<style>
+	celestack-theme-select {
+		display: flex;
+	}
+	fieldset {
+		display: inline-flex;
+		gap: 2px;
+		margin: 0;
+		padding: 2px;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 6px;
+	}
+	label {
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.5rem;
+		border-radius: 4px;
+		color: var(--sl-color-gray-3);
+		cursor: pointer;
+		transition: color 0.15s, background-color 0.15s;
+	}
+	label:hover {
+		color: var(--sl-color-white);
+	}
+	label:has(input:checked) {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+	}
+	label:has(input:focus-visible) {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 1px;
+	}
+	input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+		padding: 0;
+	}
+</style>
+
+<script>
+	type Theme = 'auto' | 'dark' | 'light';
+	const storageKey = 'starlight-theme';
+
+	const parseTheme = (theme: unknown): Theme =>
+		theme === 'dark' || theme === 'light' ? theme : 'auto';
+
+	const loadTheme = (): Theme => {
+		try {
+			return parseTheme(localStorage.getItem(storageKey));
+		} catch {
+			return 'auto';
+		}
+	};
+
+	function onThemeChange(theme: Theme): void {
+		document
+			.querySelectorAll<HTMLInputElement>(`celestack-theme-select input[value="${theme}"]`)
+			.forEach((input) => (input.checked = true));
+		document.documentElement.dataset.theme =
+			theme === 'auto'
+				? matchMedia('(prefers-color-scheme: light)').matches
+					? 'light'
+					: 'dark'
+				: theme;
+		try {
+			localStorage.setItem(storageKey, theme === 'auto' ? '' : theme);
+		} catch {}
+	}
+
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+		if (loadTheme() === 'auto') onThemeChange('auto');
+	});
+
+	class CelestackThemeSelect extends HTMLElement {
+		constructor() {
+			super();
+			onThemeChange(loadTheme());
+			this.addEventListener('change', (e) => {
+				if (e.target instanceof HTMLInputElement) onThemeChange(parseTheme(e.target.value));
+			});
+		}
+	}
+	customElements.define('celestack-theme-select', CelestackThemeSelect);
+</script>

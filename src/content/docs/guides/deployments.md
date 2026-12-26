@@ -27,19 +27,31 @@ Server apps keep addresses for their 30 most recent deployments; older previews 
 
 Choose **Redeploy** on a project, or run `celestack deploy`, to build the newest commit of the production branch again. You need this after changing environment variables or [Tailscale settings](/guides/tailscale/), which apply from the next deployment.
 
+To build an **earlier** commit again, open its deployment and choose **Redeploy** there, or run `celestack redeploy <id>`. It uses the same commit, or the same uploaded files, with the project's current settings and variables. A production deployment goes live; a preview gets a new address.
+
 ## Cancel a build
 
 Open a **Queued** or **Building** deployment and choose **Cancel**. The build machine stops at once and the live version doesn't change. A deployment that is already **Deploying** finishes.
 
 ## Roll back
 
-Open an earlier production deployment and choose **Make live**. Production points at it straight away, exactly as it was built, with no rebuild. The deployment that production serves is marked **Live** in the list.
+Open an earlier production deployment and choose **Make live**, or run `celestack rollback`. Production goes back to that version as it was built, with no rebuild. The deployment that production serves is marked **Live** in the list.
 
-The next push to the production branch goes live as usual. Always on apps can't roll back yet; redeploy the commit instead. Server apps keep addresses for their 30 most recent deployments, so older ones can't go live again.
+After a rollback, production **stays on that version**. New pushes still build, and you can check each one at its own address, but they don't go live. The project's page says so while this lasts. It ends when you:
+
+- choose **Make live** on the newest version,
+- deploy the newest commit yourself, with **Redeploy** on the project or `celestack deploy`, or
+- choose **Resume automatic deploys**: the live version stays, and the next push goes live as usual.
+
+Static sites and apps that sleep when idle switch straight away, with the variables they were built with. [Always on](/guides/always-on/) apps start the earlier version first, with today's variables, and switch once it passes its health check; that takes a few minutes if a machine has to start. If it doesn't start, nothing changes and the build log says why.
+
+Server apps keep their 30 most recent deployments ready, so older ones can't go live again this way. Redeploy them instead.
 
 ## On GitHub
 
 Each deployment shows up as a **Celestack** check on its commit, linking back to the build log. A failed build marks the check as failed, so you see it in pull requests.
+
+When a branch has an open **pull request**, Celestack also comments on it with the link to the preview. There is one comment per project, updated on every push. Pull requests from forks aren't built.
 
 ## Statuses
 

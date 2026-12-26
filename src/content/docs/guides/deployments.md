@@ -69,6 +69,12 @@ celestack deploy            # deploy and stream the build log
 celestack logs --build -f   # follow the newest build of this repo's project
 ```
 
+## Emails
+
+Celestack emails the project's owner when a **production** deploy fails, and when deploys work again after a failure. If you use [your own domain](/guides/domains/), you also get an email when it stops pointing to Celestack.
+
+Turn either kind off under **Emails** in the project's settings, which also lists the last emails. They go to the address of the account you joined with.
+
 ## When a build fails
 
 The build log shows the error. Common causes:

@@ -23,7 +23,7 @@ Celestack fills these in from what it finds in the repository:
 
 | Setting | What it means |
 | --- | --- |
-| **Project name** | Becomes the address: `name.celestack.app`. Lowercase letters, digits and dashes. |
+| **Project name** | Becomes the address: `name.celestack.dev`. Lowercase letters, digits and dashes. |
 | **Framework** | Decides the defaults below. See [Frameworks and settings](/guides/frameworks/). |
 | **Runs as** | *Static files* are served from the edge; *Server* runs your app. A `Dockerfile` in the root directory always means *Server*. |
 | **Runtime** | For server apps: *Serverless* sleeps when idle and costs nothing then; *Server* (always on, [on request](/guides/always-on/)) keeps running. |

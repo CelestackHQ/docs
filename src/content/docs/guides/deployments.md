@@ -7,7 +7,7 @@ A **deployment** is one build of one commit, with its own address. Celestack kee
 
 ## Production
 
-Your project's **production branch** is the repository's default branch, usually `main`. Each push to it builds the newest commit and, when the build succeeds, makes it live at `https://<project>.celestack.app`.
+Your project's **production branch** is the repository's default branch, usually `main`. Each push to it builds the newest commit and, when the build succeeds, makes it live at `https://<project>.celestack.dev`.
 
 If two builds finish out of order, the older one never replaces the newer one: it stays available at its own address instead.
 
@@ -16,7 +16,7 @@ If two builds finish out of order, the older one never replaces the newer one: i
 A push to **any other branch** builds a preview. Previews get their own address:
 
 ```
-https://<project>--<id>.celestack.app
+https://<project>--<id>.celestack.dev
 ```
 
 where `<id>` is the deployment's 7-character id, shown in the dashboard. Previews use the variables marked **Preview** (see [Environment variables](/guides/environment-variables/)), so they can point at a test database instead of the real one.

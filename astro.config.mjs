@@ -36,6 +36,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Deployments and previews', slug: 'guides/deployments' },
 						{ label: 'Frameworks and settings', slug: 'guides/frameworks' },
+						{ label: 'Your own domain', slug: 'guides/domains' },
 						{ label: 'Environment variables', slug: 'guides/environment-variables' },
 						{ label: 'Always on', slug: 'guides/always-on' },
 						{ label: 'Live logs', slug: 'guides/logs' },

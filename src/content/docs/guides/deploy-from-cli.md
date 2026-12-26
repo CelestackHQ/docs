@@ -22,7 +22,7 @@ Packed 42 files, 180 KB
 Detected: Vite 7 · Static site
 Deploying my-site
 …
-✓ Live in 31s at https://my-site.celestack.app
+✓ Live in 31s at https://my-site.celestack.dev
 ```
 
 To choose the name without being asked, for example in a script:

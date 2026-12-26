@@ -18,8 +18,8 @@ Celestack builds your project and puts it on the internet. Connect a GitHub repo
 
 | What | Address |
 | --- | --- |
-| Production | `https://<project>.celestack.app` |
-| A preview deployment | `https://<project>--<id>.celestack.app` |
+| Production | `https://<project>.celestack.dev` |
+| A preview deployment | `https://<project>--<id>.celestack.dev` |
 | The dashboard | `https://app.celestack.app` |
 
 ## Ways to work

@@ -43,6 +43,24 @@ celestack deployments -a        # every project
 
 Lists recent deployments with status, branch, commit and age.
 
+## rollback
+
+```sh
+celestack rollback              # back to the version before the live one
+celestack rollback <id>         # to a deployment you choose
+celestack rollback --resume     # let new pushes go live again
+```
+
+Puts an earlier production version live without a rebuild. New pushes then build without going live until you say so. See [Roll back](/guides/deployments/#roll-back).
+
+## redeploy
+
+```sh
+celestack redeploy <id>
+```
+
+Builds an earlier deployment's commit or files again. IDs are in `celestack deployments`. Add `--no-wait` to return straight away.
+
 ## logs
 
 ```sh

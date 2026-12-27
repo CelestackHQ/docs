@@ -26,10 +26,11 @@ description: Sizes, timeouts and quotas.
 
 | | |
 | --- | --- |
-| CPU and memory | 1 CPU, 512 MB per running copy |
-| Running copies | 0 when idle, up to 2 |
-| Requests at once | 80 per copy |
-| Longest request | 5 minutes |
+| CPU and memory per copy | 1 vCPU and 512 MB, up to [4 vCPU and 8 GB](/guides/scaling/) |
+| Running copies | 0 when idle, up to 5; you can allow 20 (previews: 2) |
+| Requests at once | 80 per copy; 1 to 1000 |
+| Longest request | 5 minutes; up to 60 |
+| Cost | [stops at $10 a month](/guides/scaling/#usage-and-the-monthly-limit); you can set $1 to $20 |
 | Port | `PORT`, which is 8080 |
 | Addresses kept | the 30 most recent deployments |
 | Runtime logs | the last 24 hours |

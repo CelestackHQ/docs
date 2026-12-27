@@ -85,18 +85,43 @@ celestack open -d        # the project's dashboard page instead
 
 Opens the live site in your browser.
 
-## pause, resume
-
-For [always-on](/guides/always-on/) apps.
+## scale
 
 ```sh
-celestack pause [project]     # stop it; its machine is deleted if nothing else runs there
-celestack resume [project]    # start the newest version again and wait until it runs
+celestack scale [project]                  # show how a server app runs
+celestack scale --memory 1024 --max 10     # change it, without a rebuild
+```
+
+| Option | |
+| --- | --- |
+| `--cpu` | vCPU per copy: 1, 2 or 4 |
+| `--memory` | Memory per copy, in MB |
+| `--min` | Copies kept ready while nobody visits; they cost money all the time |
+| `--max` | The most copies at once |
+| `--requests` | Requests one copy handles at once |
+| `--timeout` | Seconds after which a request is ended |
+
+[Always-on](/guides/always-on/) apps take only `--cpu` and `--memory`. See [Scaling and spending](/guides/scaling/).
+
+## usage
+
+```sh
+celestack usage [project]       # what a server app cost this month
+celestack usage --limit 20      # stop it at $20 a month
+```
+
+## pause, resume
+
+For server apps.
+
+```sh
+celestack pause [project]     # stop it
+celestack resume [project]    # start it again
 ```
 
 | Flag | |
 | --- | --- |
-| `--no-wait` | With `resume`: return at once |
+| `--no-wait` | With `resume` of an always-on app: return at once |
 
 ## env
 

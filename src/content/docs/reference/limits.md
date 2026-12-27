@@ -33,7 +33,8 @@ description: Sizes, timeouts and quotas.
 | Cost | [stops at $10 a month](/guides/scaling/#usage-and-the-monthly-limit); you can set $1 to $20 |
 | Port | `PORT`, which is 8080 |
 | Addresses kept | the 30 most recent deployments |
-| Runtime logs | the last 24 hours |
+| Runtime logs | the last 30 days |
+| Kinds of errors kept | 200 per project, for 30 days after they last happened |
 
 ## Environment variables
 

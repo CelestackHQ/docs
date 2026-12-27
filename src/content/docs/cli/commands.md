@@ -67,14 +67,28 @@ Builds an earlier deployment's commit or files again. IDs are in `celestack depl
 celestack logs [project]
 ```
 
-Shows a server app's runtime logs: its output and the requests it served. See [Live logs](/guides/logs/).
+Shows a server app's runtime logs: its output and the requests it served. See [Logs and search](/guides/logs/).
 
 | Option | |
 | --- | --- |
 | `-f`, `--follow` | Keep printing new lines as they arrive |
-| `--since 6h` | How far back to start, up to `24h` (default `1h`) |
+| `--since 6h` | How far back to start, such as `30m`, `6h` or `7d`, up to `30d` (default `1h`) |
+| `-s`, `--search TEXT` | Only lines with this text, or of this request ID |
+| `--status 5xx` | Only requests with this status, such as `404` or `5xx` |
+| `--requests` | Only requests |
+| `--problems` | Only errors, warnings and failed requests |
 | `--build` | Show the newest deployment's build log instead |
-| `--deployment <id>` | With `--build`: that deployment's build log |
+| `--deployment <id>` | Only this deployment's lines, or with `--build` its build log |
+
+## errors
+
+```sh
+celestack errors                    # open errors of a server app
+celestack errors <id>               # one in full
+celestack errors --fixed <id>       # or --ignore, --reopen
+```
+
+See [Errors](/guides/errors/).
 
 ## open
 

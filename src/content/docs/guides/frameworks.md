@@ -49,7 +49,7 @@ Any language works if the root directory has a `Dockerfile`: Rust, Go, Python, J
 - `docker build` can take up to 15 minutes, and the whole deployment 30. Cache dependencies in an early layer, copying only the lock file before `COPY . .`, so later builds are faster.
 - Base images must be public. Private registries and `RUN --mount=type=secret` aren't supported yet.
 - What goes in the Dockerfile is up to you: Celestack builds and runs it as written, with the [limits](/reference/limits/) of a server app.
-- Dockerfile apps run on Nova by default, or on [Orbit](/guides/always-on/) if you have access.
+- Dockerfile apps run on Pulsar by default, or on [Sirius](/guides/always-on/) if you have access.
 
 ```dockerfile
 FROM rust:1 AS build
@@ -73,16 +73,16 @@ On **[Polaris](/guides/how-projects-run/)**, the output directory is uploaded an
 
 ## Server apps
 
-Celestack builds your app into a container. By default it runs on **[Nova](/guides/how-projects-run/)** (serverless):
+Celestack builds your app into a container. By default it runs on **[Pulsar](/guides/how-projects-run/)** (serverless):
 
 - **Listen on `PORT`.** Your app gets `PORT=8080` and `HOST=0.0.0.0`. Most frameworks follow these by themselves; plain Node servers should use `process.env.PORT`.
 - **It scales to zero.** When no requests arrive for a while, the app stops; the next request starts it again, which takes a moment (a cold start). Up to 2 copies run at busy times.
 - **Each copy has 1 CPU and 512 MB of memory**, and handles up to 80 requests at once. A request can take up to 5 minutes.
 - **The CPU is only available while handling requests.** Work in the background between requests (timers, queues) is paused until the next request.
 - **The disk is temporary.** Files you write disappear when the copy stops. Keep data in a database.
-- **Paths ending in `z` are reserved**, such as `/healthz`: they never reach a Nova app. Use `/health` or similar instead. Orbit apps don't have this limit.
+- **Paths ending in `z` are reserved**, such as `/healthz`: they never reach a Pulsar app. Use `/health` or similar instead. Sirius apps don't have this limit.
 - `NODE_ENV` is `production`.
 
-Apps that must keep running between requests, such as bots, game servers or apps that hold sessions open, can run on [Orbit](/guides/always-on/) instead.
+Apps that must keep running between requests, such as bots, game servers or apps that hold sessions open, can run on [Sirius](/guides/always-on/) instead.
 
 Polaris projects have no runtime of their own, so they don't get runtime logs or Tailscale.

@@ -25,7 +25,7 @@ Celestack fills these in from what it finds in the repository:
 | --- | --- |
 | **Project name** | Becomes the address: `name.celestack.dev`. Lowercase letters, digits and dashes. |
 | **Framework** | Decides the defaults below. See [Frameworks and settings](/guides/frameworks/). |
-| **Runs as** | *Polaris* (static) serves finished files. *Nova* (serverless) runs your app and sleeps when idle. *Orbit* (server, [on request](/guides/always-on/)) never stops. A `Dockerfile` can't be Polaris. [How they differ](/guides/how-projects-run/). |
+| **Runs as** | *Polaris* (static) serves finished files. *Pulsar* (serverless) runs your app and sleeps when idle. *Sirius* (server, [on request](/guides/always-on/)) never stops. A `Dockerfile` can't be Polaris. [How they differ](/guides/how-projects-run/). |
 | **Root directory** | For monorepos: the folder that holds the project's `package.json`. |
 | **Install / Build command** | Leave empty to use what was detected. |
 | **Output directory** | For static sites: the folder the build writes, such as `dist`. |

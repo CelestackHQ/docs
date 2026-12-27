@@ -20,5 +20,5 @@ Choose 24 hours, 7 days or 30 days. Only production addresses count; previews do
 Server apps also show how they answered every request, not only pages:
 
 - **Requests** and **errors**: answers with status 500 or above.
-- **Median and 95th percentile response time**, measured at the edge, so it includes the time to reach your app. A sleeping Nova app's first request includes its start.
+- **Median and 95th percentile response time**, measured at the edge, so it includes the time to reach your app. A sleeping Pulsar app's first request includes its start.
 - **Paths with errors** and the **slowest paths**, to see where to look.

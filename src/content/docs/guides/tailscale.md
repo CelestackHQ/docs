@@ -9,7 +9,7 @@ Each project joins only the tailnet of the key you give it, and reaches only wha
 
 ## How your app reaches the tailnet
 
-Nova (serverless) apps can't create the network device Tailscale normally uses, so Celestack runs a small Tailscale helper beside your app. It gives your app two ways in:
+Pulsar (serverless) apps can't create the network device Tailscale normally uses, so Celestack runs a small Tailscale helper beside your app. It gives your app two ways in:
 
 | | How the app uses it | Use it for |
 | --- | --- | --- |

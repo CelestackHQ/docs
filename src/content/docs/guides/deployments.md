@@ -43,7 +43,7 @@ After a rollback, production **stays on that version**. New pushes still build, 
 - deploy the newest commit yourself, with **Redeploy** on the project or `celestack deploy`, or
 - choose **Resume automatic deploys**: the live version stays, and the next push goes live as usual.
 
-Static sites and apps that sleep when idle switch straight away, with the variables they were built with. [Orbit](/guides/always-on/) apps start the earlier version first, with today's variables, and switch once it passes its health check; that takes a few minutes if a machine has to start. If it doesn't start, nothing changes and the build log says why.
+Static sites and apps that sleep when idle switch straight away, with the variables they were built with. [Sirius](/guides/always-on/) apps start the earlier version first, with today's variables, and switch once it passes its health check; that takes a few minutes if a machine has to start. If it doesn't start, nothing changes and the build log says why.
 
 Server apps keep their 30 most recent deployments ready, so older ones can't go live again this way. Redeploy them instead.
 

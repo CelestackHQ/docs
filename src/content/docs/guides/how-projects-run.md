@@ -1,11 +1,11 @@
 ---
-title: "How projects run: Polaris, Nova and Orbit"
+title: "How projects run: Polaris, Pulsar and Sirius"
 description: The three ways Celestack runs a project, what each is for, and how to choose.
 ---
 
 Every project runs in one of three ways. The dashboard shows which one next to **Runs as**; the **i** button there explains them too.
 
-| | Polaris | Nova | Orbit |
+| | Polaris | Pulsar | Sirius |
 | --- | --- | --- | --- |
 | Also known as | Static | Serverless | Server |
 | What runs | Nothing: finished files | Your code, while there are visitors | Your code, all the time |
@@ -21,18 +21,18 @@ Named after the star that stays in place. Your build writes files, and they are 
 
 Choose it when the build output is all you need: plain HTML, Vite, Angular, Astro or static SvelteKit. See [Static sites](/guides/frameworks/#static-sites).
 
-## Nova (serverless)
+## Pulsar (serverless)
 
-A nova lights up suddenly and fades again. Your app starts when a request arrives, gets more copies when it's busy, and sleeps when nobody is there.
+A pulsar is a star that switches on and off, again and again. Your app starts when a request arrives, gets more copies when it's busy, and sleeps when nobody is there.
 
 It's the default for apps with a server, such as Next.js, Nuxt, Express or anything with a Dockerfile. Work between requests, such as timers, is paused while it sleeps. See [Scaling and spending](/guides/scaling/) for its size and limits.
 
-## Orbit (server)
+## Sirius (server)
 
-Something in orbit never stops going round. Your app stays running, with a fixed size, whether or not anyone visits.
+Sirius is the brightest star in the night sky, and it never goes out. Your app stays running, with a fixed size, whether or not anyone visits.
 
-Choose it for apps that hold connections open or work between requests. It's [on request](/guides/always-on/) for now. Previews of an Orbit project run on Nova.
+Choose it for apps that hold connections open or work between requests. It's [on request](/guides/always-on/) for now. Previews of a Sirius project run on Pulsar.
 
 ## Which one do I get?
 
-When you create a project, **Runs as** offers all three, and Celestack has already picked **Polaris** or **Nova** to suit your framework. Later, **Settings → Build** switches between static and server; it applies from the next deployment. Nova and Orbit can't be swapped after the project is created.
+When you create a project, **Runs as** offers all three, and Celestack has already picked **Polaris** or **Pulsar** to suit your framework. Later, **Settings → Build** switches between static and server; it applies from the next deployment. Pulsar and Sirius can't be swapped after the project is created.

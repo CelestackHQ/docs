@@ -12,9 +12,9 @@ Celestack builds your project and puts it on the internet. Connect a GitHub repo
 3. **Each push starts a build** on a fresh, short-lived machine. The build log streams to the dashboard as it runs.
 4. **The result goes live:**
    - **Static sites**, on *Polaris* (plain HTML, Vite, Angular, Astro, static SvelteKit…) are served from a global edge network.
-   - **Server apps**, on *Nova* (Next.js, Nuxt, SvelteKit, Astro with the Node adapter, Express, Fastify, Hono, Koa, NestJS…) run as containers that start when requests arrive and stop when they're idle, or stay always on, on [*Orbit*](/guides/always-on/). Any language works with a [Dockerfile](/guides/frameworks/#dockerfile).
+   - **Server apps**, on *Pulsar* (Next.js, Nuxt, SvelteKit, Astro with the Node adapter, Express, Fastify, Hono, Koa, NestJS…) run as containers that start when requests arrive and stop when they're idle, or stay always on, on [*Sirius*](/guides/always-on/). Any language works with a [Dockerfile](/guides/frameworks/#dockerfile).
 
-See [Polaris, Nova and Orbit](/guides/how-projects-run/) for the differences.
+See [Polaris, Pulsar and Sirius](/guides/how-projects-run/) for the differences.
 
 ## Addresses
 
@@ -33,6 +33,6 @@ See [Polaris, Nova and Orbit](/guides/how-projects-run/) for the differences.
 
 ## What it costs
 
-Polaris and Nova projects are free, within the [limits](/reference/limits/). Orbit is [by request](/guides/always-on/) and don't have a price yet. See [Pricing](https://www.celestack.app/pricing).
+Polaris and Pulsar projects are free, within the [limits](/reference/limits/). Sirius is [by request](/guides/always-on/) and doesn't have a price yet. See [Pricing](https://www.celestack.app/pricing).
 
 Analytics, performance monitoring, autoscaling for servers and scheduled jobs aren't available yet. [What's next](https://www.celestack.app/roadmap) shows what we're working on.

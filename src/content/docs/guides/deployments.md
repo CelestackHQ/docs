@@ -46,6 +46,12 @@ You get this choice for apps with a server (Pulsar and Sirius) while all of thes
 
 `celestack redeploy` uses the existing build if nothing changed, and builds again otherwise. `--reuse` and `--build` decide it yourself. `celestack deploy` always builds.
 
+## Builds in a row
+
+A build machine takes about half a minute to start. After a build it stays for 5 minutes, so if you push again in that time, the next build starts right away. This also works after a build that failed.
+
+Only the same project uses it again, and everything your code left on it is removed first. For projects with a Dockerfile, finished steps are kept, so steps that didn't change aren't run again. If all build machines are in use and another project is waiting, the machine may go earlier.
+
 ## Cancel a build
 
 Open a **Queued** or **Building** deployment and choose **Cancel**. The build machine stops at once and the live version doesn't change. A deployment that is already **Deploying** finishes.

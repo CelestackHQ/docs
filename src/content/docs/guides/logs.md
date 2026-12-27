@@ -7,7 +7,7 @@ Celestack streams two kinds of logs live: the **build log** of each deployment, 
 
 ## Build logs
 
-Open any deployment to see its build log. Lines appear as the build writes them, and the status at the top changes as the deployment moves from *Queued* to *Building*, *Deploying* and *Ready*. Scroll up to read earlier output; scroll back to the bottom to follow again.
+Open any deployment to see its build log. Lines appear as the build writes them, and the status at the top changes as the deployment moves from *Queued* to *Building*, *Going live* and *Live*. Scroll up to read earlier output; scroll back to the bottom to follow again.
 
 From a terminal:
 

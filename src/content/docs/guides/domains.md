@@ -7,7 +7,7 @@ Every project has a default address, `https://<project>.celestack.dev`. You can 
 
 ## Add a domain
 
-1. Open your project's **Domains** tab, enter the domain, such as `www.example.com`, and choose **Add domain**.
+1. Open your project's **Settings → Domains**, enter the domain, such as `www.example.com`, and choose **Add domain**.
 2. Where you manage the domain's DNS, add the two records the page shows:
 
    | Type | What it does |

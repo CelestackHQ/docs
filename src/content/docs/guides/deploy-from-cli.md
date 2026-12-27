@@ -61,7 +61,7 @@ Files go straight to storage over an upload address that works once, for that de
 
 ## Settings
 
-Build settings are [detected](/guides/frameworks/) from each upload, just as from a repository. Change the commands on the project's **Settings** tab.
+Build settings are [detected](/guides/frameworks/) from each upload, just as from a repository. Change the commands under the project's **Settings → Build**.
 
 ## Describe a deployment
 

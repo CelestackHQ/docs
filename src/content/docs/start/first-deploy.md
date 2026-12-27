@@ -30,6 +30,7 @@ Celestack fills these in from what it finds in the repository:
 | **Root directory** | For monorepos: the folder that holds the project's `package.json`. |
 | **Install / Build command** | Leave empty to use what was detected. |
 | **Output directory** | For static sites: the folder the build writes, such as `dist`. |
+| **Environment variables** | Optional. Paste your `.env` file if the build needs one. See [Environment variables](/guides/environment-variables/). |
 
 ## 5. Create the project
 

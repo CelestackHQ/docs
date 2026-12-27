@@ -9,7 +9,7 @@ These settings are for serverless apps, the default. For apps that never sleep, 
 
 ## Size and copies
 
-Open the project's **Settings → Runtime**, or use `celestack scale`:
+Open the project's **Settings → Size and copies**, or use `celestack scale`:
 
 ```sh
 celestack scale                          # show how it runs
@@ -45,7 +45,7 @@ A copy kept ready costs money all the time, about $10 a month for the default si
 
 ## Usage and the monthly limit
 
-**Settings → Usage and limit**, or `celestack usage`, shows an estimate of what the app cost this month, previews included: CPU time, memory, requests and data sent. The figures are a few minutes behind.
+**Settings → Spending**, or `celestack usage`, shows an estimate of what the app cost this month, previews included: CPU time, memory, requests and data sent. The figures are a few minutes behind.
 
 Each project has a monthly limit, **$10** unless you change it:
 

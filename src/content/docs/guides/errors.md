@@ -3,7 +3,7 @@ title: Errors
 description: See what goes wrong in your server app, how often, and since which deployment.
 ---
 
-The **Errors** tab of a server app collects the errors and crashes in its logs. You don't add anything to your code. Alike errors are counted together as one, and new ones appear within two minutes.
+**Logs → Errors** in a server app's project collects the errors and crashes in its logs. You don't add anything to your code. Alike errors are counted together as one, and new ones appear within two minutes.
 
 For each error you see the message, the line of your own code it came from, how often it happened, the full text of the last one, and **the deployment it first happened in**. **Logs around it** opens the logs at that moment.
 

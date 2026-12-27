@@ -59,18 +59,18 @@ When a branch has an open **pull request**, Celestack also comments on it with t
 | --- | --- |
 | **Queued** | Waiting for a build machine. At most 3 of your builds wait or run at once. |
 | **Building** | Installing dependencies and running the build. |
-| **Deploying** | Uploading the site, or starting the server app. |
-| **Ready** | Live at its address. |
-| **Error** | Something failed. The last lines of the build log say what. |
+| **Going live** | Uploading the site, or starting the server app. |
+| **Live** | Finished, and at its address. |
+| **Failed** | Something failed. The deployment page says what, with the file and line when the log names them. |
 | **Canceled** | Stopped before it finished. |
 
 ## How many deployments
 
-The projects you own can start **30 deployments in 24 hours** together, counting pushes (by anyone with access to the repository), redeploys and `celestack deploy`. A push past that still shows up, with the status **Error** and the message *Not built: you've started 30 deploys in the last 24 hours*; it doesn't count toward the 30. Push again or choose **Redeploy** once the oldest of those 30 is a day old.
+The projects you own can start **30 deployments in 24 hours** together, counting pushes (by anyone with access to the repository), redeploys and `celestack deploy`. A push past that still shows up, with the status **Failed** and the message *Not built: you've started 30 deploys in the last 24 hours*; it doesn't count toward the 30. Push again or choose **Redeploy** once the oldest of those 30 is a day old.
 
 If more than 10 of your builds are already waiting, new pushes are skipped until the queue drains.
 
-If Celestack restarts while a deployment is in **Deploying**, it picks the deployment up again where it stopped; the build log says so. You don't need to redeploy.
+If Celestack restarts while a deployment is **Going live**, it picks the deployment up again where it stopped; the build log says so. You don't need to redeploy.
 
 ## Watching a build
 

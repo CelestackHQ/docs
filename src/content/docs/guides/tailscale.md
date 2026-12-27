@@ -49,7 +49,7 @@ The key has to be reusable because every running copy of your app joins on its o
 
 ## 3. Connect the project
 
-Open your project's **Settings** tab and find **Tailscale**:
+Open your project's **Settings → Private network**:
 
 1. Paste the key.
 2. Check **Tags**: `tag:celestack` unless you chose another.

@@ -41,7 +41,7 @@ celestack login --no-browser
 
 prints the link to open on another device.
 
-Each computer you sign in on gets its own token, listed under **Settings → Tokens** in the dashboard. Revoke one there to sign that computer out.
+Each computer you sign in on gets its own token, listed under **Settings → Tokens and CLI** in the dashboard. Revoke one there to sign that computer out.
 
 ```sh
 celestack whoami   # who you're signed in as

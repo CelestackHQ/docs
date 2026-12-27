@@ -3,7 +3,7 @@ title: Environment variables
 description: Settings and secrets for builds and running apps, kept encrypted.
 ---
 
-Environment variables hold API keys, database addresses and other settings that shouldn't live in your code. Manage them on a project's **Environment** tab, or with [`celestack env`](/cli/commands/#env).
+Environment variables hold API keys, database addresses and other settings that shouldn't live in your code. Add them while creating a project, so the first build has them, or later under the project's **Settings → Variables**. In both places you can paste a whole `.env` file. From a terminal, use [`celestack env`](/cli/commands/#env).
 
 ## Where they're used
 

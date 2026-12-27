@@ -3,7 +3,7 @@ title: Analytics
 description: Visits, top pages and request metrics for every project, counted at the edge without cookies.
 ---
 
-Open a project's **Analytics** tab to see who visits its production address. There is nothing to install: Celestack counts requests as they pass through its edge.
+Open a project's **Traffic** tab to see who visits its production address. There is nothing to install: Celestack counts requests as they pass through its edge.
 
 ## Visits
 

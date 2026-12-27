@@ -38,6 +38,7 @@ export default defineConfig({
 						{ label: 'Frameworks and settings', slug: 'guides/frameworks' },
 						{ label: 'Your own domain', slug: 'guides/domains' },
 						{ label: 'Environment variables', slug: 'guides/environment-variables' },
+						{ label: 'Teams', slug: 'guides/teams' },
 						{ label: 'Scaling and spending', slug: 'guides/scaling' },
 						{ label: 'Always on', slug: 'guides/always-on' },
 						{ label: 'Logs and search', slug: 'guides/logs' },

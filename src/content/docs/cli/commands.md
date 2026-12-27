@@ -11,7 +11,15 @@ Every command accepts `-h` for help. Commands that work on a project take its na
 celestack projects    # or: celestack ls
 ```
 
-Lists your projects with their status and address.
+Lists the projects of all your teams, with their status and address.
+
+## teams
+
+```sh
+celestack teams
+```
+
+Lists your teams and your role in each. See [Teams](/guides/teams/).
 
 ## deploy
 
@@ -28,6 +36,7 @@ It streams the build log, and exits with an error if the deployment fails, so yo
 | Option | |
 | --- | --- |
 | `--new NAME` | Create a project called NAME from this folder and deploy it |
+| `--team NAME` | With a new project: the team to put it in, instead of your personal space |
 | `--preview` | Deploy the folder to a preview address instead of production |
 | `--upload` | Deploy the folder's files to a project imported from GitHub |
 | `-m`, `--message` | Describe the deployment (default: the last Git commit) |

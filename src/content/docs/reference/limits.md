@@ -7,13 +7,22 @@ description: Sizes, timeouts and quotas.
 
 | | |
 | --- | --- |
-| Projects | 3 per account |
+| Projects | 3 per account, counting those [you connected](/guides/teams/#who-connected-a-project) in any team |
 | Deployments started | 30 per account in 24 hours |
 | Builds waiting or running at once | 3 per account (10 for pushes) |
 | Longest build | 30 minutes (each step, such as `docker build`, 15) |
 | Build machine | 2 vCPUs, 8 GB memory |
 | Node.js | 22 |
 | Build log | 20,000 lines per deployment |
+
+## Teams
+
+| | |
+| --- | --- |
+| Teams you can create | 10 |
+| People in a team | 50, counting open invitations |
+| Invitations you can send | 20 in 24 hours |
+| An invitation works | once, for 7 days |
 
 ## CLI uploads
 

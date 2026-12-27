@@ -80,7 +80,7 @@ When a branch has an open **pull request**, Celestack also comments on it with t
 
 | Status | Meaning |
 | --- | --- |
-| **Queued** | Waiting for a build machine. At most 3 of your builds wait or run at once. |
+| **Queued** | Waiting for a [build machine](#builds-in-a-row). At most 3 of your builds wait or run at once. |
 | **Building** | Installing dependencies and running the build. |
 | **Going live** | Uploading the site, or starting the server app. |
 | **Live** | Finished, and at its address. |

@@ -35,4 +35,4 @@ Choose it for apps that hold connections open or work between requests. It's [on
 
 ## Which one do I get?
 
-Celestack picks **Polaris** or **Nova** from your framework when you create the project. You can change **Runs as** later under **Settings → Build**; it applies from the next deployment. **Orbit** is chosen when you create the project.
+When you create a project, **Runs as** offers all three, and Celestack has already picked **Polaris** or **Nova** to suit your framework. Later, **Settings → Build** switches between static and server; it applies from the next deployment. Nova and Orbit can't be swapped after the project is created.

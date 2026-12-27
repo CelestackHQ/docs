@@ -13,7 +13,7 @@ Orbit is **on request** for now. When you create a project, **Orbit** shows *On 
 
 ## Turn it on
 
-Choose **Orbit** under **Runtime** when you create the project, and pick a size. The runtime is fixed once the project exists; to switch, delete the project and import the repository again.
+Choose **Orbit** under **Runs as** when you create the project, and pick a size. The runtime is fixed once the project exists; to switch, delete the project and import the repository again.
 
 To change the size later, open the project's **Settings → Size and copies**, pick a size and save. The live version moves straight away, without a rebuild. The old copy keeps serving until the new one answers, so there is no downtime.
 

@@ -21,6 +21,7 @@ We email the invitation, and you also get a link you can send yourself. It works
 | --- | --- | --- | --- | --- | --- |
 | See usage | ✓ | ✓ | ✓ | ✓ | ✓ |
 | See deployments, logs, errors and analytics | ✓ | ✓ | ✓ | ✓ | |
+| See the team's activity | ✓ | ✓ | ✓ | ✓ | |
 | See the names of environment variables | ✓ | ✓ | ✓ | ✓ | |
 | See and change their values | ✓ | ✓ | ✓ | | |
 | Deploy, cancel and roll back | ✓ | ✓ | ✓ | | |
@@ -31,6 +32,19 @@ We email the invitation, and you also get a link you can send yourself. It works
 | Delete the team | ✓ | | | | |
 
 A change of role applies at once. The same rules hold for the CLI and for tokens: a token can do what its owner can.
+
+## See who did what
+
+**Team → Activity** lists every change in the team, newest first: deployments and rollbacks, variables, domains, settings, projects and people. Each line says who did it, when, in which project, and with which token if it was one. Pushes, and what Celestack does by itself, such as stopping an app at its monthly limit, are there too.
+
+Narrow it down by kind, person or project. **Download** saves what you're looking at as a CSV file, up to the newest 10,000 lines, with times in UTC.
+
+- **Nobody can edit or remove a line**, not even an owner. Lines are kept for 30 days.
+- **Values are never recorded.** A changed variable shows its name only, and a changed command shows that it changed, not what it says.
+- Lines stay when a project is deleted or someone leaves. If a person deletes their account, their name is replaced with "Deleted account".
+- Only owners and admins see the address an invitation went to.
+
+Deleting a team deletes its activity. Your own sign-ins and tokens are under **Settings**, not here.
 
 ## Move a project
 

@@ -23,6 +23,7 @@ description: Sizes, timeouts and quotas.
 | People in a team | 50, counting open invitations |
 | Invitations you can send | 20 in 24 hours |
 | An invitation works | once, for 7 days |
+| [Activity](/guides/teams/#see-who-did-what) | the last 30 days |
 
 ## CLI uploads
 

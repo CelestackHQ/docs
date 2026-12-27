@@ -25,9 +25,26 @@ Server apps keep addresses for their 30 most recent deployments; older previews 
 
 ## Redeploy
 
-Choose **Redeploy** on a project, or run `celestack deploy`, to build the newest commit of the production branch again. You need this after changing environment variables or [Tailscale settings](/guides/tailscale/), which apply from the next deployment.
+Choose **Redeploy** on a project to deploy the newest commit of the production branch again. You need this after changing environment variables or [Tailscale settings](/guides/tailscale/), which apply from the next deployment.
 
-To build an **earlier** commit again, open its deployment and choose **Redeploy** there, or run `celestack redeploy <id>`. It uses the same commit, or the same uploaded files, with the project's current settings and variables. A production deployment goes live; a preview gets a new address.
+To deploy an **earlier** version again, or one that failed, open its deployment and choose **Redeploy** or **Try again** there, or run `celestack redeploy <id>`. It uses the same commit, or the same uploaded files, with the project's current settings and variables. A production deployment goes live; a preview gets a new address.
+
+### Use the build you have
+
+If an app was built but didn't start, for example because a variable was wrong, there's no need to build it again. Celestack asks, and you choose:
+
+- **Use existing build** starts the app from the build it has, with your current variables and size. It takes seconds.
+- **Build again** builds the same commit from the start.
+
+You get this choice for apps with a server (Pulsar and Sirius) while all of these are true:
+
+- The build finished, and is still stored.
+- The branch has no newer commit on GitHub. If it has, you're offered that one instead.
+- The build settings, repository and production branch are the same.
+
+**Variables used while building** are the exception to watch for. Some frameworks copy them into the pages they build, such as names starting with `NEXT_PUBLIC_` in Next.js. An existing build keeps the old values, so build again after changing those. You're told if variables changed since the build.
+
+`celestack redeploy` uses the existing build if nothing changed, and builds again otherwise. `--reuse` and `--build` decide it yourself. `celestack deploy` always builds.
 
 ## Cancel a build
 

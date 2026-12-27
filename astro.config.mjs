@@ -58,7 +58,10 @@ export default defineConfig({
 				},
 				{
 					label: 'Reference',
-					items: [{ label: 'Limits', slug: 'reference/limits' }],
+					items: [
+						{ label: 'Limits', slug: 'reference/limits' },
+						{ label: 'Response headers', slug: 'reference/headers' },
+					],
 				},
 				{
 					label: 'Celestack',

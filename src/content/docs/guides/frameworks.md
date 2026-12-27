@@ -3,7 +3,7 @@ title: Frameworks and settings
 description: What Celestack detects, and how static sites and server apps are built and run.
 ---
 
-When you import a repository, Celestack reads its `package.json` and lock file to choose sensible settings. You can override every one of them, then or later in the project's **Settings → Build**: the production branch, root directory, and install, build and output settings. Changes apply from the next deployment.
+When you import a repository, Celestack reads its `package.json` and lock file to choose sensible settings. You can override every one of them, then or later in the project's **Settings → Build**: the production branch, framework, whether it runs as a server or static files, root directory, and install, build and output settings. Changes apply from the next deployment.
 
 ## Detection
 
@@ -24,6 +24,15 @@ If your `package.json` has a `start` script, server apps always start with it.
 **Package manager**: taken from the `packageManager` field, or else from the lock file (`pnpm-lock.yaml`, `yarn.lock`, `bun.lock`); npm otherwise. The install command is `<manager> install` and the build command `<manager> run build` when a `build` script exists.
 
 **Node.js**: version 22.
+
+## Change the framework
+
+Pick another **Framework** or **Runs as** under **Settings → Build**. While a build is running you can't: wait for it to finish, or cancel it. What is live keeps running until the next deployment goes live.
+
+- **From server to static files:** the server stops once a static version is live, and costs nothing from then on.
+- **From static files to server:** the app gets the standard size. Change it, and its monthly limit, under **Settings → Size and copies** and **Spending**.
+
+A Dockerfile and a Node.js server always run as a server.
 
 ## Monorepos
 

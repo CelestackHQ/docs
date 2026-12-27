@@ -94,3 +94,24 @@ The build log shows the error. Common causes:
 - **A command fails**: run the same install and build commands locally, with the same Node.js version (22).
 - **Wrong output directory** for a static site: check where your build writes its files and set **Output directory** to match.
 - **A server app doesn't start**: the build log shows the last lines the app printed before it stopped, and the error repeats the last one, such as a database it can't reach. It must also listen on the port in the `PORT` environment variable (8080) on all interfaces (`0.0.0.0`). See [Frameworks and settings](/guides/frameworks/#server-apps).
+
+## Rename a project
+
+Change the name under **Settings → General**. Owners and admins of the team can do this.
+
+- The app moves to `new-name.celestack.dev` without going offline, and the old address redirects there. Your own domains don't change.
+- Existing deployments keep their own addresses. New ones use the new name.
+- If a sign-in provider or a webhook has the old address, change it there.
+- Folders linked with `celestack` keep working.
+
+A project keeps its last five names, so nobody else can take them. After that, or when the project is deleted, the name is free again.
+
+## Change the repository
+
+Choose **Change** next to the repository under **Settings → General**, or **Connect a repository** for a project you deploy from your computer. Celestack reads the new repository and detects its framework.
+
+- What is live stays until the next deployment. Running builds are canceled.
+- The production branch becomes the repository's default branch.
+- Variables, domains and your own build commands stay. Check the commands under **Settings → Build** if the new repository builds differently.
+- Pushes deploy with the GitHub access of whoever made the change.
+- Deployments from the old repository can go live again, but not be redeployed.

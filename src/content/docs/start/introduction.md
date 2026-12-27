@@ -11,8 +11,10 @@ Celestack builds your project and puts it on the internet. Connect a GitHub repo
 2. **You import a repository.** Celestack looks at it and works out the framework, the package manager, and the install and build commands. You can change any of them.
 3. **Each push starts a build** on a fresh, short-lived machine. The build log streams to the dashboard as it runs.
 4. **The result goes live:**
-   - **Static sites** (plain HTML, Vite, Angular, Astro, static SvelteKit…) are served from a global edge network.
-   - **Server apps** (Next.js, Nuxt, SvelteKit, Astro with the Node adapter, Express, Fastify, Hono, Koa, NestJS…) run as containers that start when requests arrive and stop when they're idle, or stay [always on](/guides/always-on/). Any language works with a [Dockerfile](/guides/frameworks/#dockerfile).
+   - **Static sites**, on *Polaris* (plain HTML, Vite, Angular, Astro, static SvelteKit…) are served from a global edge network.
+   - **Server apps**, on *Nova* (Next.js, Nuxt, SvelteKit, Astro with the Node adapter, Express, Fastify, Hono, Koa, NestJS…) run as containers that start when requests arrive and stop when they're idle, or stay always on, on [*Orbit*](/guides/always-on/). Any language works with a [Dockerfile](/guides/frameworks/#dockerfile).
+
+See [Polaris, Nova and Orbit](/guides/how-projects-run/) for the differences.
 
 ## Addresses
 
@@ -31,6 +33,6 @@ Celestack builds your project and puts it on the internet. Connect a GitHub repo
 
 ## What it costs
 
-Static sites and serverless apps are free, within the [limits](/reference/limits/). Always-on servers are [by request](/guides/always-on/) and don't have a price yet. See [Pricing](https://www.celestack.app/pricing).
+Polaris and Nova projects are free, within the [limits](/reference/limits/). Orbit is [by request](/guides/always-on/) and don't have a price yet. See [Pricing](https://www.celestack.app/pricing).
 
 Analytics, performance monitoring, autoscaling for servers and scheduled jobs aren't available yet. [What's next](https://www.celestack.app/roadmap) shows what we're working on.

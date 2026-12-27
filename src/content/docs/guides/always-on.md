@@ -1,23 +1,23 @@
 ---
-title: Always on
+title: Orbit (always on)
 description: Run a server app all the time, at the size you choose, and pause it when you don't need it.
 ---
 
-By default a server app **sleeps when idle**: it starts on the first request and costs nothing while nobody uses it. That suits websites and APIs.
+By default a server app runs on [Nova](/guides/how-projects-run/) and **sleeps when idle**: it starts on the first request and costs nothing while nobody uses it. That suits websites and APIs.
 
-Some apps must keep running between requests: a bot, a game server, an app that holds sessions or WebSocket connections open, or one that does work on a timer. Switch those to **Always on**.
+Some apps must keep running between requests: a bot, a game server, an app that holds sessions or WebSocket connections open, or one that does work on a timer. Those belong on **Orbit**.
 
 :::note
-Always on is **on request** for now. When you create a project, the **Server** runtime shows *On request*: choose **Ask for Always on**, say what the app is, why it needs to stay on and how much memory it needs, and send it. Once it's approved you can pick **Server** for new projects.
+Orbit is **on request** for now. When you create a project, **Orbit** shows *On request*: choose **Ask for Orbit**, say what the app is, why it needs to stay on and how much memory it needs, and send it. Once it's approved you can pick **Orbit** for new projects.
 :::
 
 ## Turn it on
 
-Choose **Server** under **Runtime** when you create the project, and pick a size. The runtime is fixed once the project exists; to switch, delete the project and import the repository again.
+Choose **Orbit** under **Runtime** when you create the project, and pick a size. The runtime is fixed once the project exists; to switch, delete the project and import the repository again.
 
 To change the size later, open the project's **Settings → Size and copies**, pick a size and save. The live version moves straight away, without a rebuild. The old copy keeps serving until the new one answers, so there is no downtime.
 
-Previews still sleep when idle; only production runs always on.
+Previews still sleep when idle; only production runs on Orbit.
 
 ## Sizes
 
@@ -38,7 +38,7 @@ You never pick or manage a machine. Celestack puts the app on a machine with roo
 
 ## What your app needs
 
-- **Listen on `$PORT`** (8080) on `0.0.0.0`, as for serverless apps.
+- **Listen on `$PORT`** (8080) on `0.0.0.0`, as on Nova.
 - **Answer the health check.** A new copy takes traffic once it answers. By default any answer on the port counts; set **Health check path** (such as `/healthz`) to wait until that path answers with a status below 400.
 - **Keep data in a database.** The disk is temporary: files you write are gone after a pause, a move or a redeploy.
 

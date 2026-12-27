@@ -3,9 +3,9 @@ title: Scaling and spending
 description: Choose the size and number of copies of a server app, and the most it may cost in a month.
 ---
 
-A serverless app runs as **copies** of the same container. Copies start as requests arrive and stop when nobody visits. You choose how big a copy is, how many may run, and how much the app may cost in a month.
+An app on [Nova](/guides/how-projects-run/) (serverless) runs as **copies** of the same container. Copies start as requests arrive and stop when nobody visits. You choose how big a copy is, how many may run, and how much the app may cost in a month.
 
-These settings are for serverless apps, the default. For apps that never sleep, see [Always on](/guides/always-on/).
+These settings are for Nova apps, the default. For apps that never sleep, see [Orbit](/guides/always-on/).
 
 ## Size and copies
 
@@ -60,7 +60,7 @@ celestack usage --limit 20
 
 Because the figures are a few minutes behind, a very busy app can go slightly over its limit before it stops.
 
-For an [always-on](/guides/always-on/) app the limit covers only its previews: the live app isn't counted and keeps running. Static sites have no limit to set.
+For an [Orbit](/guides/always-on/) app the limit covers only its previews: the live app isn't counted and keeps running. Polaris (static) projects have no limit to set.
 
 ## Pause an app
 

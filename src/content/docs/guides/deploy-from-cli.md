@@ -19,7 +19,7 @@ The first time, it offers to create a project, named after your `package.json` o
 No project for this folder yet. Create one named (my-site) ↵
 ✓ Created my-site and linked this folder to it (.celestack/)
 Packed 42 files, 180 KB
-Detected: Vite 7 · Static site
+Detected: Vite 7 · Polaris (static)
 Deploying my-site
 …
 ✓ Live in 31s at https://my-site.celestack.dev

@@ -37,6 +37,7 @@ It streams the build log, and exits with an error if the deployment fails, so yo
 | --- | --- |
 | `--new NAME` | Create a project called NAME from this folder and deploy it |
 | `--team NAME` | With a new project: the team to put it in, instead of your personal space |
+| `--sirius` | With a new project: run it on [Sirius](/guides/always-on/), which never stops, instead of Pulsar |
 | `--preview` | Deploy the folder to a preview address instead of production |
 | `--upload` | Deploy the folder's files to a project imported from GitHub |
 | `-m`, `--message` | Describe the deployment (default: the last Git commit) |

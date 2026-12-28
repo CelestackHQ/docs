@@ -31,7 +31,7 @@ We email the invitation, and you also get a link you can send yourself. It works
 | Make someone an owner, or change an owner | ✓ | | | | |
 | Delete the team | ✓ | | | | |
 
-A change of role applies at once. The same rules hold for the CLI and for tokens: a token can do what its owner can.
+A change of role applies at once. The same rules hold for the CLI and for tokens: a token never does more than its owner can, and [can be limited further](/cli/tokens/#what-a-token-can-do).
 
 ## See who did what
 

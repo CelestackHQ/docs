@@ -67,4 +67,5 @@ description: Sizes, timeouts and quotas.
 | | |
 | --- | --- |
 | Tokens per account | 50 |
+| Expiry | 90 days unless you choose 30, 365 or never |
 | CLI approval link | expires after 10 minutes |

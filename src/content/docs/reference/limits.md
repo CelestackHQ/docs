@@ -41,7 +41,7 @@ description: Sizes, timeouts and quotas.
 | Requests at once | 80 per copy; 1 to 1000 |
 | Longest request | 5 minutes; up to 60 |
 | Cost | [stops at $10 a month](/guides/scaling/#usage-and-the-monthly-limit); you can set $1 to $20 |
-| Port | `PORT`, which is 8080 |
+| Port | [one](/guides/frameworks/#port): the one you set, the one your Dockerfile exposes, or 8080 |
 | Addresses kept | the 30 most recent deployments |
 | Runtime logs | the last 30 days |
 | Kinds of errors kept | 200 per project, for 30 days after they last happened |
@@ -59,7 +59,7 @@ description: Sizes, timeouts and quotas.
 | | |
 | --- | --- |
 | Port forwards per project | 20 |
-| Local ports you can't use | 8080, 1055, 9901 |
+| Local ports you can't use | the app's own (8080 by default), 1055, 9901 |
 | Protocols | TCP (forwards), HTTP and SOCKS5 (proxy); no UDP |
 
 ## Tokens

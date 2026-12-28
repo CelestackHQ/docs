@@ -44,7 +44,7 @@ Any language works if the root directory has a `Dockerfile`: Rust, Go, Python, J
 
 - It is built for `linux/amd64` with BuildKit. Multi-stage builds work, and keep images small.
 - Your environment variables are passed as build arguments, so a `ARG NAME` line makes one available while building. Don't bake secrets into the image this way; read them at runtime instead.
-- The image's own `CMD` or `ENTRYPOINT` starts the app, and it **must listen on `$PORT`** (8080) on `0.0.0.0`.
+- The image's own `CMD` or `ENTRYPOINT` starts the app, and it must listen on `0.0.0.0`, on its [port](#port).
 - The **root directory** is the build context, and the file must be named exactly `Dockerfile`. Add a `.dockerignore` (for `node_modules`, `.git`, `target` and the like) to keep the upload fast.
 - `docker build` can take up to 15 minutes, and the whole deployment 30. Cache dependencies in an early layer, copying only the lock file before `COPY . .`, so later builds are faster.
 - Base images must be public. Private registries and `RUN --mount=type=secret` aren't supported yet.
@@ -59,9 +59,23 @@ RUN cargo build --release
 
 FROM debian:trixie-slim
 COPY --from=build /src/target/release/my-app /usr/local/bin/my-app
-ENV PORT=8080
+EXPOSE 8080
 CMD ["my-app"]
 ```
+
+## Port
+
+Requests reach a server app on one port, and the app gets that number in the `PORT` environment variable. Celestack picks it in this order:
+
+1. **Port** under the project's **Settings → Size and copies**, or `celestack scale --port 3000`, if you set one.
+2. The port your Dockerfile exposes: `EXPOSE 3000` means 3000. With several, 8080 if it is one of them, else 80, else 8080.
+3. 8080.
+
+So an image that always listens on its own port, such as `nginx` on 80, works as it is. The build log names the port when it isn't 8080. A new port reaches the live version without a rebuild, and if nothing answers there the old copies keep serving.
+
+Projects that were already running in December 2026 are set to 8080. Clear the field to use the port the Dockerfile exposes.
+
+Ports 1055 and 9901 are Celestack's own, and a [tailnet port forward](/guides/tailscale/) can't have the same port as the app.
 
 ## Static sites
 
@@ -75,7 +89,7 @@ On **[Polaris](/guides/how-projects-run/)**, the output directory is uploaded an
 
 Celestack builds your app into a container. By default it runs on **[Pulsar](/guides/how-projects-run/)** (serverless):
 
-- **Listen on `PORT`.** Your app gets `PORT=8080` and `HOST=0.0.0.0`. Most frameworks follow these by themselves; plain Node servers should use `process.env.PORT`.
+- **Listen on `PORT`.** Your app gets `PORT` (8080 unless you change its [port](#port)) and `HOST=0.0.0.0`. Most frameworks follow these by themselves; plain Node servers should use `process.env.PORT`.
 - **It scales to zero.** When no requests arrive for a while, the app stops; the next request starts it again, which takes a moment (a cold start). Up to 2 copies run at busy times.
 - **Each copy has 1 CPU and 512 MB of memory**, and handles up to 80 requests at once. A request can take up to 5 minutes.
 - **The CPU is only available while handling requests.** Work in the background between requests (timers, queues) is paused until the next request.

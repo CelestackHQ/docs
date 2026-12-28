@@ -124,8 +124,9 @@ celestack scale --memory 1024 --max 10     # change it, without a rebuild
 | `--max` | The most copies at once |
 | `--requests` | Requests one copy handles at once |
 | `--timeout` | Seconds after which a request is ended |
+| `--port` | Where the app [listens](/guides/frameworks/#port); 0 for the port its Dockerfile exposes, or 8080 |
 
-[Always-on](/guides/always-on/) apps take only `--cpu` and `--memory`. See [Scaling and spending](/guides/scaling/).
+[Always-on](/guides/always-on/) apps take only `--cpu`, `--memory` and `--port`. See [Scaling and spending](/guides/scaling/).
 
 ## usage
 

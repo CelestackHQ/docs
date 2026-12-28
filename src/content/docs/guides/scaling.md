@@ -24,6 +24,7 @@ celestack scale --memory 1024 --max 10
 | Copies kept ready | 0 to 10 | 0 |
 | Requests per copy | 1 to 1000 | 80 |
 | Longest request | up to 3600 seconds | 300 |
+| [Port](/guides/frameworks/#port) | 1 to 65535 | the one your Dockerfile exposes, or 8080 |
 
 New settings reach the live version without a rebuild. The old copies keep serving until the new ones answer, so there is no downtime. If the app can't start with them, the old ones stay and Settings says why.
 

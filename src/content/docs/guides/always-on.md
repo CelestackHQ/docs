@@ -38,7 +38,7 @@ You never pick or manage a machine. Celestack puts the app on a machine with roo
 
 ## What your app needs
 
-- **Listen on `$PORT`** (8080) on `0.0.0.0`, as on Pulsar.
+- **Listen on its [port](/guides/frameworks/#port)** on `0.0.0.0`, as on Pulsar.
 - **Answer the health check.** A new copy takes traffic once it answers. By default any answer on the port counts; set **Health check path** (such as `/healthz`) to wait until that path answers with a status below 400.
 - **Keep data in a database.** The disk is temporary: files you write are gone after a pause, a move or a redeploy.
 

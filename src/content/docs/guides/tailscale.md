@@ -93,7 +93,7 @@ If something is wrong, you'll see why, such as a rejected key or a tag the OAuth
 
 ## Good to know
 
-- **Ports**: local ports 8080, 1055 and 9901 are taken by your app and the helper; up to 20 forwards.
+- **Ports**: your app's own port (8080 unless you changed it), 1055 and 9901 are taken; up to 20 forwards.
 - **After idle time** the first request may take about a second longer while the connection wakes up, because the CPU is paused between requests.
 - **Latency**: traffic often goes through Tailscale's relay servers, since direct connections are blocked. Expect tens of milliseconds per round trip; keep chatty database work efficient.
 - **Disconnect** from the Tailscale section and redeploy to leave the tailnet. You can also revoke the key in Tailscale at any time.

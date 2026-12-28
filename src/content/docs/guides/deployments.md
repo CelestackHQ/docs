@@ -116,7 +116,7 @@ The build log shows the error. Common causes:
 
 - **A command fails**: run the same install and build commands locally, with the same Node.js version (22).
 - **Wrong output directory** for a static site: check where your build writes its files and set **Output directory** to match.
-- **A server app doesn't start**: the build log shows the last lines the app printed before it stopped, and the error repeats the last one, such as a database it can't reach. It must also listen on the port in the `PORT` environment variable (8080) on all interfaces (`0.0.0.0`). See [Frameworks and settings](/guides/frameworks/#server-apps).
+- **A server app doesn't start**: the build log shows the last lines the app printed before it stopped, and the error repeats the last one, such as a database it can't reach. It must also listen on its [port](/guides/frameworks/#port) on all interfaces (`0.0.0.0`). If it printed another port than the one requests go to, the error says which to set.
 
 ## Rename a project
 

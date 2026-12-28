@@ -21,6 +21,8 @@ https://<project>--<id>.celestack.dev
 
 where `<id>` is the deployment's 7-character id, shown in the dashboard. Previews use the variables marked **Preview** (see [Environment variables](/guides/environment-variables/)), so they can point at a test database instead of the real one.
 
+Anyone who has a preview's address can open it, unless you make them [private](/guides/private-previews/).
+
 Server apps keep addresses for their 30 most recent deployments; older previews lose theirs.
 
 ## Redeploy

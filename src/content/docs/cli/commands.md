@@ -53,6 +53,30 @@ celestack deployments -a        # every project
 
 Lists recent deployments with status, branch, commit and age.
 
+## previews
+
+```sh
+celestack previews [project]
+```
+
+Shows who can open the project's previews and which share links work. See [Private previews](/guides/private-previews/).
+
+| Option | |
+| --- | --- |
+| `--team` | Only the project's team can open previews |
+| `--public` | Anyone who has a preview's address can open it |
+| `--new-key` | Make the key for automated tests. It replaces the one before |
+| `--end-key` | End the key for automated tests |
+
+## share
+
+```sh
+celestack share <id>            # works for 7 days
+celestack share <id> --days 30  # up to 90
+```
+
+Makes a link that opens one deployment for anyone you send it to, without an account.
+
 ## rollback
 
 ```sh

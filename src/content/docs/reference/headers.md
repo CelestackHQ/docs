@@ -11,6 +11,7 @@ Every answer from a project carries these headers, on `celestack.dev` and on you
 | `X-Celestack-Deployment` | The deployment that answered |
 | `X-Celestack-Request-Id` | The request's id, for server apps. [Search the logs](/guides/logs/) for it |
 | `X-Celestack-Cache` | For files: `HIT` when it came from the edge's cache, `MISS` when it didn't |
+| `X-Robots-Tag` | `noindex`, on a deployment's own address only. It asks search engines to leave [previews](/guides/private-previews/) out |
 
 ## Security headers
 

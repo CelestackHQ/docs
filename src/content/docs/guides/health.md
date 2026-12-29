@@ -19,9 +19,9 @@ The limits are the ones you set for [alerts](/guides/alerts/). A kind of alert y
 
 ## The charts
 
-Choose 1 hour, 6 hours, 24 hours, 7 days or 30 days. Point at a moment, or use the arrow keys, to read all charts at that moment and what was wrong.
+Choose 1 hour, 6 hours, 24 hours, 7 days or 30 days. Each bar is one moment, such as a minute. The number beside a chart is for the whole period: requests in total, the slowest answer, the busiest CPU. Point at a bar, or use the arrow keys, to read all charts at that moment and what was wrong. Rows without anything in the period are left out, and *not measured* means there is no figure, not zero.
 
-- **Overall** is red or amber wherever any chart below it is.
+- **Status** is red or amber wherever any chart below it is.
 - **Requests**, with the failed part in red.
 - **Response time**: 1 in 20 requests took longer than this. A sleeping Pulsar app's first request includes its start.
 - **CPU** and **memory** of the busiest copy, as a share of what one copy may use. The line is where an alert begins.

@@ -3,7 +3,7 @@ title: Frameworks and settings
 description: What Celestack detects, and how static sites and server apps are built and run.
 ---
 
-When you import a repository, Celestack reads its `package.json` and lock file to choose sensible settings. You can override every one of them, then or later in the project's **Settings → Build**: the production branch, framework, whether it runs as a server or static files, root directory, and install, build and output settings. Changes apply from the next deployment.
+When you import a repository, Celestack reads its `package.json` and lock file to choose sensible settings. You can override every one of them, then or later in the project's **Settings → Build**: the production branch, framework, whether it runs as a server or static files, root directory, and install, build, output and [release](/guides/release-commands/) settings. Changes apply from the next deployment.
 
 ## Detection
 

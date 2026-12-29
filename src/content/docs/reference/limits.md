@@ -11,6 +11,7 @@ description: Sizes, timeouts and quotas.
 | Deployments started | 30 per account in 24 hours |
 | Builds waiting or running at once | 3 per account (10 for pushes) |
 | Longest build | 30 minutes (each step, such as `docker build`, 15) |
+| Longest [release command](/guides/release-commands/) | 30 minutes |
 | Build machine | 2 vCPUs, 8 GB memory |
 | Node.js | 22 |
 | Build log | 20,000 lines per deployment |

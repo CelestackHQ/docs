@@ -9,6 +9,8 @@ A **deployment** is one build of one commit, with its own address. Celestack kee
 
 Your project's **production branch** is the repository's default branch, usually `main`. Each push to it builds the newest commit and, when the build succeeds, makes it live at `https://<project>.celestack.dev`.
 
+To run a database migration first, set a [release command](/guides/release-commands/).
+
 If two builds finish out of order, the older one never replaces the newer one: it stays available at its own address instead.
 
 ## Previews
@@ -56,7 +58,7 @@ Only the same project uses it again, and everything your code left on it is remo
 
 ## Cancel a build
 
-Open a **Queued** or **Building** deployment and choose **Cancel**. The build machine stops at once and the live version doesn't change. A deployment that is already **Deploying** finishes.
+Open a **Queued** or **Building** deployment and choose **Cancel**. The build machine stops at once and the live version doesn't change. A deployment that is already **Going live** finishes, unless its [release command](/guides/release-commands/) is still running.
 
 ## Roll back
 
@@ -85,6 +87,7 @@ When a branch has an open **pull request**, Celestack also comments on it with t
 | **Queued** | Waiting for a [build machine](#builds-in-a-row). At most 3 of your builds wait or run at once. |
 | **Building** | Installing dependencies and running the build. |
 | **Going live** | Uploading the site, or starting the server app. |
+| **Releasing** | Running your [release command](/guides/release-commands/), before it goes live. |
 | **Live** | Finished, and at its address. |
 | **Failed** | Something failed. The deployment page says what, with the file and line when the log names them. |
 | **Canceled** | Stopped before it finished. |

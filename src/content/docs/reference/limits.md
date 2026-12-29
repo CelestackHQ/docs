@@ -45,6 +45,8 @@ description: Sizes, timeouts and quotas.
 | Port | [one](/guides/frameworks/#port): the one you set, the one your Dockerfile exposes, or 8080 |
 | Addresses kept | the 30 most recent deployments |
 | Runtime logs | the last 30 days |
+| [Scheduled jobs](/guides/scheduled-jobs/) | 20 per project, each at most every 5 minutes and up to 6 hours long |
+| Runs of a job kept | the last 200, for 30 days, with the last 2,000 lines of each |
 | Kinds of errors kept | 200 per project, for 30 days after they last happened |
 
 ## Environment variables

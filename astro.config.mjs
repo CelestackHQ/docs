@@ -36,6 +36,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Deployments and previews', slug: 'guides/deployments' },
 						{ label: 'Release commands', slug: 'guides/release-commands' },
+						{ label: 'Scheduled jobs', slug: 'guides/scheduled-jobs' },
 						{ label: 'Private previews', slug: 'guides/private-previews' },
 						{ label: 'Polaris, Pulsar and Sirius', slug: 'guides/how-projects-run' },
 						{ label: 'Frameworks and settings', slug: 'guides/frameworks' },

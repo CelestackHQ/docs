@@ -20,11 +20,12 @@ We email the invitation, and you also get a link you can send yourself. It works
 | | Owner | Admin | Developer | Viewer | Billing |
 | --- | --- | --- | --- | --- | --- |
 | See usage | ✓ | ✓ | ✓ | ✓ | ✓ |
-| See deployments, logs, errors and analytics | ✓ | ✓ | ✓ | ✓ | |
+| See deployments, [scheduled jobs](/guides/scheduled-jobs/), logs, errors and analytics | ✓ | ✓ | ✓ | ✓ | |
 | See the team's activity | ✓ | ✓ | ✓ | ✓ | |
 | See the names of environment variables | ✓ | ✓ | ✓ | ✓ | |
 | See and change their values | ✓ | ✓ | ✓ | | |
 | Deploy, cancel and roll back | ✓ | ✓ | ✓ | | |
+| Add, change, run and stop scheduled jobs | ✓ | ✓ | ✓ | | |
 | Add, move and delete projects | ✓ | ✓ | | | |
 | Change settings, domains and the monthly limit; pause an app | ✓ | ✓ | | | |
 | Invite and remove people, change roles | ✓ | ✓ | | | |

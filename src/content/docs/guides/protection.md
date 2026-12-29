@@ -52,6 +52,8 @@ The same rules apply to [previews](/guides/private-previews/), except the browse
 
 The same page shows the last 24 hours: how many requests were turned away, why, what they asked for, and which addresses sent the most. **Block** keeps one of those out from then on. For an IPv6 visitor it blocks their network, as one visitor has countless addresses there.
 
+New figures take about a minute to show. In a flood they are close estimates; otherwise they are exact.
+
 The addresses of requests that were turned away are kept so that you can see them here. Visitors who get in aren't stored by address: see [Analytics](/guides/analytics/).
 
 ## What a visitor gets

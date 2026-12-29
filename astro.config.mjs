@@ -42,6 +42,7 @@ export default defineConfig({
 						{ label: 'Frameworks and settings', slug: 'guides/frameworks' },
 						{ label: 'Your own domain', slug: 'guides/domains' },
 						{ label: 'Environment variables', slug: 'guides/environment-variables' },
+						{ label: 'Traffic protection', slug: 'guides/protection' },
 						{ label: 'Teams', slug: 'guides/teams' },
 						{ label: 'Scaling and spending', slug: 'guides/scaling' },
 						{ label: 'Sirius (always on)', slug: 'guides/always-on' },

@@ -40,6 +40,7 @@ description: Sizes, timeouts and quotas.
 | CPU and memory per copy | 1 vCPU and 512 MB, up to [4 vCPU and 8 GB](/guides/scaling/) |
 | Running copies | 0 when idle, up to 5; you can allow 20 (previews: 2) |
 | Requests at once | 80 per copy; 1 to 1000 |
+| Requests from one visitor | 1,200 a minute; [30 to 1,200, or no limit](/guides/protection/) |
 | Longest request | 5 minutes; up to 60 |
 | Cost | [stops at $10 a month](/guides/scaling/#usage-and-the-monthly-limit); you can set $1 to $20 |
 | Port | [one](/guides/frameworks/#port): the one you set, the one your Dockerfile exposes, or 8080 |

@@ -1,9 +1,9 @@
 ---
 title: Analytics
-description: Visits, top pages and request metrics for every project, counted at the edge without cookies.
+description: Visitors, top pages and referring sites for every project, counted at the edge without cookies.
 ---
 
-Open a project's **Traffic** tab to see who visits its production address. There is nothing to install: Celestack counts requests as they pass through its edge.
+Open a project's **Traffic** tab (**Monitoring → Visitors** for server apps) to see who visits its production address. There is nothing to install: Celestack counts requests as they pass through its edge.
 
 ## Visits
 
@@ -15,10 +15,4 @@ Open a project's **Traffic** tab to see who visits its production address. There
 
 Choose 24 hours, 7 days or 30 days. Only production addresses count; previews don't.
 
-## Requests
-
-Server apps also show how they answered every request, not only pages:
-
-- **Requests** and **errors**: answers with status 500 or above.
-- **Median and 95th percentile response time**, measured at the edge, so it includes the time to reach your app. A sleeping Pulsar app's first request includes its start.
-- **Paths with errors** and the **slowest paths**, to see where to look.
+Requests, errors and response times of server apps are on the [Health page](/guides/health/).

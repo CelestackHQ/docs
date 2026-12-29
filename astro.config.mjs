@@ -45,6 +45,7 @@ export default defineConfig({
 						{ label: 'Sirius (always on)', slug: 'guides/always-on' },
 						{ label: 'Logs and search', slug: 'guides/logs' },
 						{ label: 'Errors', slug: 'guides/errors' },
+						{ label: 'Health', slug: 'guides/health' },
 						{ label: 'Alerts', slug: 'guides/alerts' },
 						{ label: 'Analytics', slug: 'guides/analytics' },
 						{ label: 'Connect to Tailscale', slug: 'guides/tailscale' },

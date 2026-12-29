@@ -27,6 +27,8 @@ Choose 1 hour, 6 hours, 24 hours, 7 days or 30 days. Each bar is one moment, suc
 - **CPU** and **memory** of the busiest copy, as a share of what one copy may use. The line is where an alert begins.
 - **Copies** that ran. Red where one crashed.
 
+Click a bar, or press Enter on it, to keep it selected, then choose **Open logs** to see what your app logged at that moment: only the problems if something failed. Click it again, or press Escape, to let go.
+
 Marks under the first row show deploys, crashes and changes to settings, so you can see what came just before a problem. **What happened** lists the same in words.
 
 Requests appear within a minute, CPU, memory and copies within about three. They are kept per minute for a day, and per hour for 30 days. Only production counts; previews don't.
@@ -35,4 +37,4 @@ A busy app's requests are counted from a sample, so the figures are close rather
 
 ## Where to look
 
-Below the charts are the answers your app gave, the paths that failed and the slowest paths. For the reason, open [Errors](/guides/errors/) or the [logs](/guides/logs/).
+Below the charts are the answers your app gave, the paths that failed and the slowest paths. Click a path to see its requests in the logs. For the reason, open [Errors](/guides/errors/) or the [logs](/guides/logs/).

@@ -9,6 +9,7 @@ description: Sizes, timeouts and quotas.
 | --- | --- |
 | Projects | 3 per account, counting those [you connected](/guides/teams/#who-connected-a-project) in any team |
 | Deployments started | 30 per account in 24 hours |
+| [Deployments kept](/guides/deployments/#how-long-deployments-are-kept) | 30 days; the live one, the 10 newest production ones and each open branch's newest preview for longer |
 | Builds waiting or running at once | 3 per account (10 for pushes) |
 | Longest build | 30 minutes (each step, such as `docker build`, 15) |
 | Longest [release command](/guides/release-commands/) | 30 minutes |

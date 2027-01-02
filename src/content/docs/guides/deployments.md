@@ -62,6 +62,16 @@ Only the same project uses it again, and everything your code left on it is remo
 
 Open a **Queued** or **Building** deployment and choose **Cancel**. The build machine stops at once and the live version doesn't change. A deployment that is already **Going live** finishes, unless its [release command](/guides/release-commands/) is still running.
 
+## How long deployments are kept
+
+Deployments older than 30 days are removed once a day: their files, app image, build log and address. They stay in the project's list as **Not stored**, and redeploying one builds the same commit again.
+
+These are always kept:
+
+- the version production serves
+- the 10 newest finished production deployments
+- the newest preview of every branch that still exists on GitHub
+
 ## Roll back
 
 Open an earlier production deployment and choose **Make live**, or run `celestack rollback`. Production goes back to that version as it was built, with no rebuild. The deployment that production serves is marked **Live** in the list.
@@ -86,7 +96,7 @@ When a branch has an open **pull request**, Celestack also comments on it with t
 
 | Status | Meaning |
 | --- | --- |
-| **Queued** | Waiting for a [build machine](#builds-in-a-row). At most 3 of your builds wait or run at once. |
+| **Queued** | Waiting for a [build machine](#builds-in-a-row). At most 3 of your builds wait or run at once. When all machines are busy, people take turns and production goes before previews; the build log says how many go before yours. |
 | **Building** | Installing dependencies and running the build. |
 | **Going live** | Uploading the site, or starting the server app. |
 | **Releasing** | Running your [release command](/guides/release-commands/), before it goes live. |

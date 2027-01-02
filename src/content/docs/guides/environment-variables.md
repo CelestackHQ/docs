@@ -35,6 +35,8 @@ Adding, changing or deleting a variable doesn't touch what's already running. [R
 
 Values are encrypted before they are stored, and only you can read them. They're decrypted only to hand them to your build and your app.
 
+Build logs show `***` where a secret value would be. Left readable are values shorter than 8 characters, plain words, numbers and site addresses, and variables whose prefix makes them public, like `NEXT_PUBLIC_` or `VITE_`. What your **running app** prints is shown as it is, so don't log secrets there. With a Dockerfile, see [Variables in a Dockerfile](/guides/frameworks/#variables-in-a-dockerfile).
+
 ## Local development
 
 Pull the variables into a file your framework loads:

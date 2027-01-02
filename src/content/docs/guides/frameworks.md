@@ -43,11 +43,11 @@ Set **Root directory** to the folder that holds the project's `package.json`, su
 Any language works if the root directory has a `Dockerfile`: Rust, Go, Python, Java, anything. A Dockerfile wins over `package.json` detection.
 
 - It is built for `linux/amd64` with BuildKit. Multi-stage builds work, and keep images small.
-- Your environment variables are passed as build arguments, so a `ARG NAME` line makes one available while building. Don't bake secrets into the image this way; read them at runtime instead.
+- Your environment variables are available [while building](#variables-in-a-dockerfile), if the Dockerfile asks for them.
 - The image's own `CMD` or `ENTRYPOINT` starts the app, and it must listen on `0.0.0.0`, on its [port](#port).
 - The **root directory** is the build context, and the file must be named exactly `Dockerfile`. Add a `.dockerignore` (for `node_modules`, `.git`, `target` and the like) to keep the upload fast.
 - `docker build` can take up to 15 minutes, and the whole deployment 30. Cache dependencies in an early layer, copying only the lock file before `COPY . .`, so later builds are faster.
-- Base images must be public. Private registries and `RUN --mount=type=secret` aren't supported yet.
+- Base images must be public. Private registries aren't supported yet.
 - What goes in the Dockerfile is up to you: Celestack builds and runs it as written, with the [limits](/reference/limits/) of a server app.
 - Dockerfile apps run on Pulsar by default, or on [Sirius](/guides/always-on/) if you have access.
 
@@ -62,6 +62,24 @@ COPY --from=build /src/target/release/my-app /usr/local/bin/my-app
 EXPOSE 8080
 CMD ["my-app"]
 ```
+
+### Variables in a Dockerfile
+
+The running app gets all its variables by itself. To use one **while building**, ask for it by name:
+
+```dockerfile
+# A secret: only this step sees it, as a file.
+RUN --mount=type=secret,id=NPM_TOKEN \
+    NPM_TOKEN="$(cat /run/secrets/NPM_TOKEN)" npm ci
+
+# A value that is public anyway.
+ARG NEXT_PUBLIC_API_URL
+RUN npm run build
+```
+
+- Use the first form for anything secret. `ARG` works for secrets too, and Celestack removes their values from the image's history, but a step can still write them into a file.
+- Don't copy a secret into `ENV` or a file in the image: it stays there. The build log warns you about `ENV`.
+- When only the value of a mounted secret changes, Docker may reuse a step's earlier result. Changing an `ARG` runs the steps after it again.
 
 ## Port
 

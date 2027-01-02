@@ -13,6 +13,8 @@ To run a database migration first, set a [release command](/guides/release-comma
 
 If two builds finish out of order, the older one never replaces the newer one: it stays available at its own address instead.
 
+If GitHub can't reach Celestack at the moment you push, the deployment starts a few minutes later by itself, as long as that commit is still the newest on its branch.
+
 ## Previews
 
 A push to **any other branch** builds a preview. Previews get their own address:
@@ -96,7 +98,7 @@ When a branch has an open **pull request**, Celestack also comments on it with t
 
 The projects you own can start **30 deployments in 24 hours** together, counting pushes (by anyone with access to the repository), redeploys and `celestack deploy`. A push past that still shows up, with the status **Failed** and the message *Not built: you've started 30 deploys in the last 24 hours*; it doesn't count toward the 30. Push again or choose **Redeploy** once the oldest of those 30 is a day old.
 
-If more than 10 of your builds are already waiting, new pushes are skipped until the queue drains.
+If 10 of your builds are already waiting or running, a new push shows up as **Failed** with the message *Not built: 10 builds were already waiting or running*. Choose **Redeploy** when they are done.
 
 If Celestack restarts while a deployment is **Going live**, it picks the deployment up again where it stopped; the build log says so. You don't need to redeploy.
 

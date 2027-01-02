@@ -65,6 +65,7 @@ export default defineConfig({
 				{
 					label: 'Reference',
 					items: [
+						{ label: 'Status', link: 'https://status.celestack.app' },
 						{ label: 'Limits', slug: 'reference/limits' },
 						{ label: 'Response headers', slug: 'reference/headers' },
 					],
